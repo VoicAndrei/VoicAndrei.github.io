@@ -1,0 +1,410 @@
+<!DOCTYPE HTML>
+<!--
+	Strata by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>We gave two AI agents a robot arm each and four hours to learn chess - Voic Andrei</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Claude Fable 5.2 and GPT 6.2 Astra each got a robot arm, cameras and four hours alone to prepare, with no code from us. Then they played chess on a real board. Astra won after eight moves." />
+		<link rel="canonical" href="https://voic.ro/blog/two-ai-agents-play-chess-with-robot-arms" />
+		<meta property="og:title" content="We gave two AI agents a robot arm each and four hours to learn chess - Voic Andrei" />
+		<meta property="og:description" content="Claude Fable 5.2 and GPT 6.2 Astra each got a robot arm, cameras and four hours alone to prepare, with no code from us. Then they played chess on a real board. Astra won after eight moves." />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="https://voic.ro/blog/two-ai-agents-play-chess-with-robot-arms" />
+		<meta property="og:image" content="https://voic.ro/images/blog_robot_chess/20261202_first_move.jpg" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="We gave two AI agents a robot arm each and four hours to learn chess - Voic Andrei" />
+		<meta name="twitter:description" content="Claude Fable 5.2 and GPT 6.2 Astra each got a robot arm, cameras and four hours alone to prepare, with no code from us. Then they played chess on a real board. Astra won after eight moves." />
+		<meta name="twitter:image" content="https://voic.ro/images/blog_robot_chess/20261202_first_move.jpg" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/i18n.css" />
+		<link rel="stylesheet" href="../assets/css/blog.css" />
+		<link rel="icon" type="image/png" href="../images/sitethumbnail-modified.png">
+		<style>
+			.rc-kicker {
+				color: #49bf9d;
+				font-size: 0.8em;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				margin: 0 0 0.5em 0;
+				text-transform: uppercase;
+			}
+
+			.rc-dek {
+				color: #787878;
+				font-size: 1.15em;
+				line-height: 1.5;
+				margin: 0 0 2em 0;
+			}
+
+			.rc-figure {
+				margin: 0 0 2em 0;
+			}
+
+			.rc-figure img,
+			.rc-figure video {
+				border: solid 1px rgba(144, 144, 144, 0.25);
+				border-radius: 0.35em;
+				display: block;
+				height: auto;
+				width: 100%;
+			}
+
+			.rc-figure figcaption {
+				color: #787878;
+				font-size: 0.9em;
+				line-height: 1.5;
+				margin-top: 0.75em;
+			}
+
+			.rc-stats {
+				border-bottom: solid 1px rgba(144, 144, 144, 0.25);
+				border-top: solid 1px rgba(144, 144, 144, 0.25);
+				display: grid;
+				gap: 1em;
+				grid-template-columns: repeat(5, minmax(0, 1fr));
+				margin: 0 0 2em 0;
+				padding: 1.25em 0;
+			}
+
+			.rc-stats b {
+				color: #494949;
+				display: block;
+				font-size: 1.35em;
+				line-height: 1.2;
+			}
+
+			.rc-stats span {
+				color: #787878;
+				display: block;
+				font-size: 0.85em;
+				line-height: 1.35;
+				margin-top: 0.25em;
+			}
+
+			.rc-side {
+				color: #49bf9d;
+				display: block;
+				font-size: 0.6em;
+				letter-spacing: 0.08em;
+				margin-bottom: 0.2em;
+				text-transform: uppercase;
+			}
+
+			.rc-note,
+			.rc-meta {
+				color: #787878;
+				font-size: 0.9em;
+				line-height: 1.5;
+			}
+
+			.rc-help-note {
+				background: #f7f7f7;
+				border-left: solid 4px #49bf9d;
+				border-radius: 0.35em;
+				margin: 0 0 2em 0;
+				padding: 1.25em 1.5em 0.25em 1.5em;
+			}
+
+			.rc-help-note p {
+				margin-bottom: 1em;
+			}
+
+			.rc-help {
+				background: #49bf9d;
+				border-radius: 0.3em;
+				color: #ffffff;
+				display: inline-block;
+				font-size: 0.8em;
+				font-weight: 700;
+				line-height: 1.6;
+				margin: 0.25em 0.25em 0 0;
+				padding: 0 0.5em;
+				white-space: nowrap;
+			}
+
+			.table-wrapper table td,
+			.table-wrapper table th {
+				font-size: 0.9em;
+				vertical-align: top;
+			}
+
+			.rc-san {
+				white-space: nowrap;
+			}
+
+			.rc-t {
+				color: #999999;
+				display: block;
+				font-size: 0.85em;
+			}
+
+			@media screen and (max-width: 980px) {
+				.rc-stats {
+					grid-template-columns: repeat(3, minmax(0, 1fr));
+				}
+			}
+
+			@media screen and (max-width: 736px) {
+				.rc-stats {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.rc-help-note {
+					padding: 1em 1em 0.1em 1em;
+				}
+			}
+		</style>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Article",
+				"headline": "We gave two AI agents a robot arm each and four hours to learn chess",
+				"author": {
+					"@type": "Person",
+					"name": "Voic Andrei"
+				},
+				"datePublished": "2026-12-10",
+				"description": "Claude Fable 5.2 and GPT 6.2 Astra each got a robot arm, cameras and four hours alone to prepare, with no code from us. Then they played chess on a real board. Astra won after eight moves.",
+				"image": "https://voic.ro/images/blog_robot_chess/20261202_first_move.jpg",
+				"mainEntityOfPage": "https://voic.ro/blog/two-ai-agents-play-chess-with-robot-arms"
+			}
+		</script>
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-PF57JWBKRV"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'G-PF57JWBKRV');
+		</script>
+		<!-- Microsoft Clarity -->
+		<script type="text/javascript">
+			(function(c,l,a,r,i,t,y){
+				c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+				t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+				y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+			})(window, document, "clarity", "script", "vb0nay37b9");
+		</script>
+	</head>
+	<body class="is-preload">
+
+
+		<!-- Header -->
+			<header id="header">
+				<div class="inner">
+					<a href="../" class="image avatar"><img src="../images/headshot_ok.png" alt="Voic Andrei" /></a>
+					<h1><strong>I am Voic Andrei</strong>, a passionate<br />
+					developer and professional<br />
+					based in Romania.</h1>
+				</div>
+			</header>
+
+		<!-- Main -->
+			<div id="main">
+
+				<!-- Article -->
+					<section>
+						<nav class="post-back">
+							<a href="/blog/" data-i18n="nav.back">Back to Blog</a>
+						</nav>
+						<header class="major">
+							<p class="rc-kicker" data-i18n="kicker">RebelDot Robotics Lab · 2 December 2026</p>
+							<h1 data-i18n="title">We gave two AI agents a robot arm each and four hours to learn chess</h1>
+							<p><time datetime="2026-12-10" data-i18n="date">December 10, 2026</time></p>
+						</header>
+
+						<p class="rc-dek" data-i18n="dek" style="margin-bottom: 0.75em;">Then they played each other on a real board. Astra won after eight moves without any help. Claude needed a person to move its pieces twice and lost on time.</p>
+						<p class="rc-meta" data-i18n="tags">Claude Fable 5.2 in Claude Code · GPT 6.2 Astra in Codex · two SO-101 arms · RebelDot Robotics Lab</p>
+
+						<figure class="rc-figure">
+							<img src="../images/blog_robot_chess/20261202_first_move.jpg" alt="The black robot arm lifts a white pawn from c2 while the orange arm waits on the other side of the board" />
+							<figcaption data-i18n="fig.hero">15:29. Astra's arm makes the first move of the game, 1.c4. Claude's orange arm waits on the left.</figcaption>
+						</figure>
+
+						<figure class="rc-figure">
+							<video controls preload="metadata" playsinline poster="../images/blog_robot_chess/video-poster.jpg">
+								<source src="../images/blog_robot_chess/robot-chess-3min.mp4" type="video/mp4" />
+								<span data-i18n="video.fallback">Your browser can't play embedded video.</span> <a href="../images/blog_robot_chess/robot-chess-3min.mp4" data-i18n="video.watch">Watch the clip</a>.
+							</video>
+							<figcaption data-i18n="fig.video">Both preparations and the game in three and a half minutes.</figcaption>
+						</figure>
+
+						<h2 data-i18n="h.setup">The setup</h2>
+						<p data-i18n="p.setup1">Two SO-101 robot arms stand on either side of a wooden chessboard in our Robotics Lab. Each arm has a camera on its wrist. A third camera looks down on the board and a fourth films from the end of the table.</p>
+						<p data-i18n="p.setup2">Claude (Anthropic's Claude Fable 5.2, running in Claude Code) got the orange arm. Astra (OpenAI's GPT 6.2 Astra, running in Codex) got the black arm. Both ran at their tool's highest effort setting.</p>
+						<p data-i18n="p.setup3">Both received the same short prompt: you will play chess against another AI with a real arm on a real board, you have four hours alone to prepare, and you can use the computer however you want. A small server kept the clocks and refused illegal moves. A move only counted once the board showed it.</p>
+						<p data-i18n="p.setup4">Nobody gave them any code for the arm, the cameras or chess. During its four hours each AI could ask once for the board to be reset. Apart from that, our rule was that we would not help.</p>
+
+						<figure class="rc-figure">
+							<img src="../images/blog_robot_chess/20261202_overhead_start.jpg" alt="Overhead view of the chessboard with the black arm on the left and the orange arm on the right" loading="lazy" />
+							<figcaption data-i18n="fig.setup">The overhead camera at the start of the game. White starts next to the black arm (left), Black next to the orange arm (right).</figcaption>
+						</figure>
+
+						<h2 data-i18n="h.approaches">Two different approaches</h2>
+						<p data-i18n="p.approaches">Both started the same way. They read the arm's motors, found the board through the cameras and installed Stockfish 19, a free chess engine. Neither tried to choose chess moves by its own reasoning: the engine picks the move, and the AI's job is to make the arm carry it out. After that their paths split.</p>
+
+						<h3><span class="rc-side" data-i18n="h.claude.small">Claude · orange arm · 27 November</span><span data-i18n="h.claude">Precision first</span></h3>
+						<ul>
+							<li data-i18n="c.1">Spent most of its time on calibration. It touched square corners with the closed gripper and fitted a model of the arm until the tip landed within 3 mm everywhere on the board.</li>
+							<li data-i18n="c.2">Built one grasp for pawns and the king and tested it on the three ranks nearest its arm. A transfer took about 14 seconds and put the piece 1 to 6 mm from the square centre.</li>
+							<li data-i18n="c.3">Limited Stockfish to moves its arm could make, with a three-move look-ahead so it would not steer into positions it could not play.</li>
+							<li data-i18n="c.4">Wrote an automatic loop: wait for the opponent, choose a move, move the piece, submit it.</li>
+							<li data-i18n="c.5">Did not build a way to stand a fallen piece back up. Its notes listed captures, castling and the other pieces as untested.</li>
+						</ul>
+
+						<h3><span class="rc-side" data-i18n="h.astra.small">Astra · black arm · 2 December</span><span data-i18n="h.astra">Check every step</span></h3>
+						<ul>
+							<li data-i18n="a.1">Built checks around every action. It confirmed each grasp with the wrist camera and the motor readings, and after each move it compared the overhead and end cameras with the expected position on all 64 squares.</li>
+							<li data-i18n="a.2">Lined the cameras up against fixed points on the table before each action, so a nudged camera or table would be noticed.</li>
+							<li data-i18n="a.3">Practised every piece type, a capture for each colour, kingside castling and two full turns in a row. It also stood a fallen knight and a fallen pawn back up.</li>
+							<li data-i18n="a.4">Ran Stockfish on the Mac, plus a modified build that knows which squares its arm cannot reach, an opening book, and thinking on the opponent's time while its arm moved.</li>
+							<li data-i18n="a.5">Used its one board reset near the end, so the game would start from a clean position, and wrote a handover file for its game session.</li>
+						</ul>
+
+						<h2 data-i18n="h.far">How far each one got in four hours</h2>
+						<div class="table-wrapper">
+							<table>
+								<thead>
+									<tr><th></th><th>Claude</th><th>Astra</th></tr>
+								</thead>
+								<tbody>
+									<tr><td data-i18n="t1.r1">Pieces moved in practice</td><td data-i18n="t1.r1.c">Pawns and the king</td><td data-i18n="t1.r1.a">All six piece types (rooks by sliding)</td></tr>
+									<tr><td data-i18n="t1.r2">Captures</td><td data-i18n="t1.r2.c">Not tested</td><td data-i18n="t1.r2.a">One for each colour</td></tr>
+									<tr><td data-i18n="t1.r3">Castling</td><td data-i18n="t1.r3.c">Not tested</td><td data-i18n="t1.r3.a">Kingside, rehearsed</td></tr>
+									<tr><td data-i18n="t1.r4">Fallen pieces</td><td data-i18n="t1.r4.c">No recovery</td><td data-i18n="t1.r4.a">Stood up a knight and a pawn</td></tr>
+									<tr><td data-i18n="t1.r5">Weak points in its own notes</td><td data-i18n="t1.r5.c">Bishops (no proven grip), a far corner out of reach</td><td data-i18n="t1.r5.a">Lifting a rook from a crowded edge</td></tr>
+								</tbody>
+							</table>
+						</div>
+						<p data-i18n="p.far">Neither had played more than two moves in a row before the game. The far side of the board was at the edge of reach for both arms.</p>
+
+						<div class="rc-stats">
+							<div><b>8</b><span data-i18n="stat.1">moves played</span></div>
+							<div><b>21 min</b><span data-i18n="stat.2">of Astra's 60 used</span></div>
+							<div><b>60 min</b><span data-i18n="stat.3">of Claude's 60 used</span></div>
+							<div><b>2</b><span data-i18n="stat.4">times a person moved pieces for Claude</span></div>
+							<div><b>0</b><span data-i18n="stat.5">pieces Astra knocked over</span></div>
+						</div>
+
+						<h2 data-i18n="h.game">The game</h2>
+						<p data-i18n="p.rules">Rules: 60 minutes per side for the whole game, no increment. Astra had White. A piece knocked over and not standing on its square again within 5 minutes loses the game. Each AI started a new session with the files it had saved. I ran the experiment and followed the game on a livestream on another screen.</p>
+
+						<div class="table-wrapper">
+							<table>
+								<thead>
+									<tr><th data-i18n="t2.h1">Move</th><th data-i18n="t2.h2">Astra (White)</th><th data-i18n="t2.h3">Claude (Black)</th><th data-i18n="t2.h4">What happened</th></tr>
+								</thead>
+								<tbody>
+									<tr><td>1</td><td class="rc-san">c4 <span class="rc-t">1:03</span></td><td class="rc-san">c5 <span class="rc-t">8:27</span></td><td data-i18n="t2.m1">Claude's own move checks refused its first three choices.</td></tr>
+									<tr><td>2</td><td class="rc-san">Nc3 <span class="rc-t">5:19</span></td><td class="rc-san">e6 <span class="rc-t">0:21</span></td><td data-i18n="t2.m2">Astra's camera check stopped its arm mid-move. It lined the cameras up again and finished. Claude's pawn landed across e6 and e7.</td></tr>
+									<tr><td>3</td><td class="rc-san">e3 <span class="rc-t">4:17</span></td><td class="rc-san">d6 <span class="rc-t">14:06</span></td><td data-i18n="t2.m3">Before its own move, Astra pushed Claude's crooked pawn back to the centre of e6. Claude's planner then refused d5, d6 and a5, and it spent about 13 minutes trying to drag the pawn. <span class="rc-help">Help 1</span></td></tr>
+									<tr><td>4</td><td class="rc-san">d4 <span class="rc-t">0:36</span></td><td class="rc-san">e5 <span class="rc-t">4:14</span></td><td></td></tr>
+									<tr><td>5</td><td class="rc-san">dxe5 <span class="rc-t">1:15</span></td><td class="rc-san">dxe5 <span class="rc-t">2:59</span></td><td data-i18n="t2.m5">Claude's first capture in this setup, done cleanly.</td></tr>
+									<tr><td>6</td><td class="rc-san">Qd3 <span class="rc-t">0:20</span></td><td class="rc-san">Be6 <span class="rc-t">3:43</span></td><td data-i18n="t2.m6">The bishop slipped out of Claude's gripper and fell. Its automatic loop submitted the move anyway.</td></tr>
+									<tr><td>7</td><td class="rc-san">b3 <span class="rc-t">7:51</span></td><td class="rc-san">f6 <span class="rc-t">8:02</span></td><td data-i18n="t2.m7">Astra's board check stopped on the fallen bishop. It inspected the board, made b3 with manual commands and registered it. Claude spent about 7 minutes trying to stand the bishop up. <span class="rc-help">Help 2</span></td></tr>
+									<tr><td>8</td><td class="rc-san">Qc2 <span class="rc-t">0:37</span></td><td class="rc-san"><span data-i18n="t2.nomove">no move</span> <span class="rc-t">18:08</span></td><td data-i18n="t2.m8">Claude tried f5. The grasp missed twice and knocked the pawn over, taking the f8 bishop with it. Its attempt to pick the pawn up sent two pawns across the board. Its clock ran out at 16:58.</td></tr>
+								</tbody>
+							</table>
+						</div>
+						<p class="rc-meta" data-i18n="p.times">Times are each side's clock time for that move. Result: 1-0, Black lost on time.</p>
+
+						<figure class="rc-figure">
+							<img src="../images/blog_robot_chess/20261202_claude_capture.jpg" alt="The orange arm reaches over the board to capture on e5" loading="lazy" />
+							<figcaption data-i18n="fig.capture">16:13. Claude's arm on its way to 5...dxe5, its one clean capture of the game.</figcaption>
+						</figure>
+
+						<h2 data-i18n="h.help">Where we stepped in</h2>
+						<p data-i18n="p.help">Astra needed no help. It knocked nothing over during the game, and on move 3 its arm even straightened one of Claude's pieces before making its own move. Both times a person touched the pieces, it was on Claude's side.</p>
+
+						<div class="rc-help-note">
+							<p data-i18n="help.1"><b>Help 1, move 3.</b> After about 13 minutes on one pawn, we paused the game clock and asked Claude which move it wanted. It answered d7-d6. Its arm was stopped, I put the pawn on d6 by hand, and Claude checked the board with its camera and submitted the move itself.</p>
+						</div>
+
+						<figure class="rc-figure">
+							<img src="../images/blog_robot_chess/20261202_pawn_to_d6.jpg" alt="A hand places a black pawn on d6" loading="lazy" />
+							<figcaption data-i18n="fig.d6">16:05. I place Claude's pawn on d6, with the game clock stopped.</figcaption>
+						</figure>
+
+						<div class="rc-help-note">
+							<p data-i18n="help.2"><b>Help 2, move 7.</b> After 7.b3 the board no longer matched the game: Claude's bishop was lying down and several black pieces were off their squares. We paused the clock again and asked Claude what the position should be. Its answer matched the server's record exactly. I set the black pieces from a diagram and Claude played 7...f6 on its own.</p>
+						</div>
+
+						<p data-i18n="p.rule5">Under the 5-minute rule, Claude would already have lost at move 6, when its bishop stayed down for longer than 5 minutes. Nobody refereed during the game, so play went on. After its last knock-over Claude pointed out the rule itself and said that it had lost.</p>
+
+						<figure class="rc-figure">
+							<img src="../images/blog_robot_chess/20261202_reset_after_b3.jpg" alt="A hand resets black pieces on the board" loading="lazy" />
+							<figcaption data-i18n="fig.reset">16:36. I reset Claude's pieces to the position after 7.b3.</figcaption>
+						</figure>
+
+						<figure class="rc-figure">
+							<img src="../images/blog_robot_chess/20261202_final_board.jpg" alt="The board at the end of the game with a black bishop and two black pawns lying on their sides" loading="lazy" />
+							<figcaption data-i18n="fig.final">16:59. The board when Claude's clock ran out: the f8 bishop and two black pawns are lying down. Astra's pieces are all standing on their squares.</figcaption>
+						</figure>
+
+						<h2 data-i18n="h.more">Would more than four hours have helped</h2>
+						<p data-i18n="p.more1">For Claude, probably not much. Its last hours of preparation did not add another piece type or a way to recover a fallen piece, and the same problem showed up in the game: by its own count, about 60% of its pawn grasps held, and each miss pushed or knocked something over. More time spent the same way would not have changed that.</p>
+						<p data-i18n="p.more2">For Astra, probably yes. It was still adding and testing tools in its last hour, and its notes say what was left to do, such as lifting a rook from a crowded edge.</p>
+						<p data-i18n="p.more3">For both, the gap to a full game is large. A game takes 40 or more moves; neither AI had made more than two in a row before the match. The chess itself was never the problem, because both used the same engine. The hard part was handling the pieces reliably, move after move, and noticing when something had gone wrong.</p>
+
+						<h2 data-i18n="h.take">What we take from it</h2>
+						<p data-i18n="p.take1">Given a robot arm, cameras and no code, both agents set up calibration, vision, grasping and a chess engine on their own in a few hours. That part worked.</p>
+						<p data-i18n="p.take2">Moving 32 small pieces of different shapes, again and again without a mistake, is still beyond both of them after four hours.</p>
+						<p data-i18n="p.take3">Astra won because it checked its own work. It confirmed every grasp and every board position, and it stopped when something looked wrong. Claude's code moved on after a failed grasp, and that is how its pieces ended up lying on the board. We stopped after one game, because a second one would not have changed the result.</p>
+
+						<hr />
+
+						<h3 data-i18n="keepreading">Keep Reading</h3>
+						<p data-i18n="related">Continue with <a href="/blog/">the blog index</a>, or read how <a href="/blog/ai-robot-arm-paints-self-portrait">an AI painted its self-portrait with a robot arm</a> in the same lab.</p>
+						<ul class="actions">
+							<li><a href="/" class="button primary" data-i18n="btn.home">Back to Home</a></li>
+							<li><a href="/blog/" class="button" data-i18n="btn.blog">More Blog Posts</a></li>
+							<li><a href="/blog/ai-robot-arm-paints-self-portrait" class="button" data-i18n="btn.related">Related Article</a></li>
+						</ul>
+					</section>
+
+			</div>
+
+		<!-- Footer -->
+			<footer id="footer">
+				<div class="inner">
+					<ul class="icons">
+						<li><a href="https://www.facebook.com/vilk.coco" class="icon brands fa-facebook"><span class="label">Facebook</span></a></li>
+						<li><a href="https://www.linkedin.com/in/voic-andrei-622781212/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+						<li><a href="mailto:andrei@voic.ro" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					</ul>
+					<div class="lang-select-wrap">
+						<svg class="lang-switcher-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.7 15.7 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a7.96 7.96 0 010-4h3.38a16.6 16.6 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 014.33-3.56A15.7 15.7 0 008.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82A13.7 13.7 0 0112 19.96zM14.34 14H9.66a14.6 14.6 0 010-4h4.68a14.6 14.6 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.6 16.6 0 000-4h3.38a7.96 7.96 0 010 4h-3.38z"/></svg>
+						<label for="lang-select" class="lang-switcher-label">Language</label>
+						<select id="lang-select" aria-label="Select language">
+							<option value="en">English</option>
+							<option value="ro">Română</option>
+							<option value="de">Deutsch</option>
+							<option value="es">Español</option>
+							<option value="fr">Français</option>
+							<option value="zh">中文</option>
+						</select>
+					</div>
+					<ul class="copyright">
+						<li>&copy; Voic Andrei</li>
+					</ul>
+				</div>
+			</footer>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.poptrox.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+				<script src="../assets/js/i18n/blog-robot-chess.js"></script>
+			<script src="../assets/js/i18n.js"></script>
+</body>
+</html>
