@@ -38,6 +38,7 @@ a{color:inherit}
 .plainInk{border:1.5px solid var(--ink);border-radius:3px;padding:7px 14px;min-height:40px}
 .plainInk:hover,.bar0 .seg button:not([aria-pressed=true]):hover{background:#fff}
 .asTree #rose,.asWheel #treeBox{display:none!important}
+.bar0 button:empty{visibility:hidden}
 .asWheel.picked .key0{display:none}
 .asWheel:not(.picked) .sheet{min-height:0}
 .key0{margin-top:26px}
@@ -63,6 +64,7 @@ a{color:inherit}
 @media(min-width:1181px){
  .asTree .hero{display:block;max-width:none;position:relative;padding:70px 28px 10px;min-height:0}
  .asTree .bar0{left:28px;right:28px}
+ .asWheel .txt{padding-top:56px}
  .asTree h1{display:flex;gap:.55em;font-size:clamp(26px,2.5vw,46px);position:absolute;z-index:1;top:76px;left:32px;margin:0}
  .asTree #tree{width:100%;height:calc(100vh - 92px);min-height:640px}
  .asTree .key0,.asTree .sheet{position:absolute;z-index:2;bottom:10px;width:min(23vw,430px);margin:0;min-height:0;font-size:clamp(14.5px,1.08vw,21px);line-height:1.4}
@@ -199,7 +201,7 @@ h1 button:hover,h1 button.on{color:var(--violet)}
  .top .wrap,.view,.about,.names .wrap,.where .wrap,.rest .wrap{grid-template-columns:minmax(0,1fr)}
  .top .wrap{padding-top:14px;min-height:0}
  .tools{left:18px;right:18px;top:16px}.tools button{font-size:16px;padding-left:10px;padding-right:10px}
- .top .hero{padding-top:124px!important}#full{display:none}
+ #full{display:none}
  #rose text{font-weight:700}
  .sheet{min-height:0}
  .lines{position:static;max-height:none}
@@ -332,8 +334,8 @@ h1 button:hover,h1 button.on{color:var(--violet)}
 .when .box{overflow-x:auto;margin-top:18px}
 .when svg{display:block;width:100%;height:auto}
 .when svg text{font-family:var(--body);fill:var(--ink)}
-.when g[data-d]{cursor:pointer}
-.when g[data-d]:hover .hot{stroke:var(--ink);stroke-width:3}
+.when g[data-j]{cursor:pointer}
+.when g[data-j]:hover .hot{stroke:var(--ink);stroke-width:3}
 
 /* two calendars, same week in the world */
 .about .around{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px 40px;border-top:1px solid #4d4259;padding-top:16px}
@@ -449,10 +451,11 @@ const TS={2:{ro:{intro:'Două familii și actele lor vechi. Andrei e în mijloc,
 3:{ro:{intro:'Două familii și actele lor vechi. Andrei e în mijloc, iar fiecare inel e o generație mai în urmă.',signs:'Unii au semnat, alții au pus degetul',signs1:'Mihalache a semnat în 1911 și în 1915, Nistor, în 1910, în 1912 și în 1915, iar Alexandru Chiricioiu, în 1914.',signs2:'În actele din 1889 și 1890, toți cei care trebuiau să semneze au pus degetul. Numele lor le-a scris funcționarul.',signs3:'',wed:'Trei nunți, niciuna în post',chgP:'Un om a cărui ocupație se schimbă de la un act la altul.',villT:'Două locuri, două feluri de a scrie',villP:'La Prelipca, și bărbații, și femeile sunt trecuți agricultori. La Lipia, funcționarul scrie mai ales „muncitor”, fără să spună la ce.'},
  en:{intro:'Two families and their old records. Andrei is in the middle, and each ring is one generation further back.',signs:'Some signed, others used a finger',signs1:'Mihalache signed in 1911 and 1915, Nistor in 1910, 1912 and 1915, and Alexandru Chiricioiu in 1914.',signs2:'In the records from 1889 and 1890, everyone who had to sign used a finger. The clerk wrote their names.',signs3:'',wed:'Three weddings, none during a fast',chgP:'One person whose occupation changes from one record to the next.',villT:'Two places, two ways of writing it',villP:'In Prelipca both men and women are entered as farmers. In Lipia the clerk mostly writes "labourer", without saying at what.'}}};
 const sideOf=s=>{while(s>3)s>>=1;return s==1?0:s},ofSide=s=>!SD||!s||s==SD;
-function cut(A){if(!SD)return A;const F=A.features,ok=id=>ofSide(F?.sides?.[id]),X={...A,people:A.people.filter(p=>ofSide(sideOf(p.slot))),docs:A.docs.filter(d=>ok(d.id)),signatures:A.signatures.filter(x=>ok(x.doc)),looking:A.looking.filter(x=>ofSide(x.side)),notours:A.notours.filter(x=>ofSide(x.side))};
+function cut(A){if(!SD)return A;const F=A.features,slot=Object.fromEntries(A.people.map(p=>[p.id,p.slot])),ok=id=>(F?.sides?.[id]??A.docs.find(d=>d.id==id)?.people.map(p=>sideOf(slot[p]||0)).find(Boolean))==SD,X={...A,people:A.people.filter(p=>ofSide(sideOf(p.slot))),docs:A.docs.filter(d=>ok(d.id)),signatures:A.signatures.filter(x=>ok(x.doc)),looking:A.looking.filter(x=>ofSide(x.side)),notours:A.notours.filter(x=>ofSide(x.side))};
  if(F){const{first:f,...txt}=F.bySide[SD],who=F.work.who.filter(w=>ofSide(w.pl=='T'?2:3));X.features={...F,...txt,lives:F.lives.filter(l=>ofSide(/^(Voic|Muntean)$/.test(l.fam)?2:3)),scenes:[f,...F.scenes.slice(1)],work:{...F.work,who,n:who.filter(w=>w.at[0].d).length}}}return X}
 function sideBar(){$('#side').setAttribute('aria-label',t('sideL'));document.querySelectorAll('[data-side]').forEach((b,i)=>{b.textContent=t('sides')[i];b.setAttribute('aria-pressed',+b.dataset.side==SD)})}
-function setSide(v){hush();SD=v;D=cut(ALL);sel=null;same=null;wk=null;first=false;const was=cur;if(!D.docs.some(d=>d.id==cur))cur=D.docs[0].id;try{history.replaceState(null,'',location.pathname+['','','?side=aurel','?side=anca'][v]+location.hash)}catch(e){}all();if(cur!=was)doc()}
+const link=()=>{try{history.replaceState(null,'',location.pathname+['','','?side=aurel','?side=anca'][SD])}catch(e){}};
+function setSide(v){SD=v;link();if(!ALL)return sideBar();hush();D=cut(ALL);sel=null;same=null;wk=null;first=false;const was=cur;if(!D.docs.some(d=>d.id==cur))cur=D.docs[0].id;all();if(cur!=was)doc()}
 /* ---------- wheel ---------- */
 let R=[0,66,128,202,288,392,520];const rad=a=>a*Math.PI/180,pt=(r,a)=>[(r*Math.sin(rad(a))).toFixed(2),(-r*Math.cos(rad(a))).toFixed(2)];
 function sector(r0,r1,a0,a1){const l=a1-a0>180?1:0,[a,b]=pt(r1,a0),[c,d]=pt(r1,a1),[e,f]=pt(r0,a1),[g,h]=pt(r0,a0);return`M${a} ${b}A${r1} ${r1} 0 ${l} 1 ${c} ${d}L${e} ${f}A${r0} ${r0} 0 ${l} 0 ${g} ${h}Z`}
@@ -664,11 +667,11 @@ function wall(){const g={};FX().words.forEach(w=>docBy(w.doc)&&(g[w.fam]??=[]).p
 const MD=[30,31,30,31,31,28,31,30,31],di=(m,d)=>{const k=(m+3)%12;let s=0;for(let i=0;i<k;i++)s+=MD[i];return s+d-1};
 function when(){const W=FX().weddings.filter(w=>docBy(w.doc)),X=d=>230+d/273*640,rh=46,H=W.length*rh+44;let o='',s=0;
  MD.forEach((n,i)=>{o+=`<path d="M${X(s)} 26V${H}" stroke="#d5dcc0"/><text x="${X(s+n/2)}" y="17" text-anchor="middle" font-size="15" style="fill:#56614f">${t('mon')[i]}</text>`;s+=n});
- W.forEach((w,i)=>{const y=30+i*rh,c=y+rh/2,a=X(di(11,15)),b=X(di(12,25)),l=X(di(...w.lent)),e=X(di(...w.easter));o+=`<g data-j="${w.doc}" data-d="" role="button" tabindex="0" aria-label="${esc(tx(w))}"><rect x="0" y="${y}" width="870" height="${rh}" fill="transparent"/><path d="M230 ${c}H870" stroke="#b9c49f" stroke-width="2"/><rect x="${a}" y="${c-9}" width="${b-a}" height="18" fill="#8f7fa6"/><rect x="${l}" y="${c-9}" width="${e-l}" height="18" fill="#8f7fa6"/><text x="218" y="${c-2}" text-anchor="end" font-size="16" font-weight="600">${esc(tx(w))}</text><text x="218" y="${c+16}" text-anchor="end" font-size="14" style="fill:#56614f">${w.y}</text><g class="hot" fill="none" stroke="#b52d50" stroke-width="3.4"><circle cx="${X(di(...w.os))-5}" cy="${c}" r="8.5"/><circle cx="${X(di(...w.os))+5}" cy="${c}" r="8.5"/></g></g>`});
+ W.forEach((w,i)=>{const y=30+i*rh,c=y+rh/2,a=X(di(11,15)),b=X(di(12,25)),l=X(di(...w.lent)),e=X(di(...w.easter));o+=`<g data-j="${w.doc}" role="button" tabindex="0" aria-label="${esc(tx(w))}"><rect x="0" y="${y}" width="870" height="${rh}" fill="transparent"/><path d="M230 ${c}H870" stroke="#b9c49f" stroke-width="2"/><rect x="${a}" y="${c-9}" width="${b-a}" height="18" fill="#8f7fa6"/><rect x="${l}" y="${c-9}" width="${e-l}" height="18" fill="#8f7fa6"/><text x="218" y="${c-2}" text-anchor="end" font-size="16" font-weight="600">${esc(tx(w))}</text><text x="218" y="${c+16}" text-anchor="end" font-size="14" style="fill:#56614f">${w.y}</text><g class="hot" fill="none" stroke="#b52d50" stroke-width="3.4"><circle cx="${X(di(...w.os))-5}" cy="${c}" r="8.5"/><circle cx="${X(di(...w.os))+5}" cy="${c}" r="8.5"/></g></g>`});
  o+=`<g font-size="14" style="fill:#fff"></g>`;$('#wedSvg').setAttribute('viewBox',`0 0 872 ${H}`);$('#wedSvg').innerHTML=o;$('#wedLg').innerHTML=`<svg width="26" height="14" style="display:inline-block;width:26px;min-width:0;vertical-align:middle;margin-right:8px"><rect width="26" height="14" fill="#8f7fa6"/></svg>${t('post').join(', ')}`;$('#wedT').textContent=tx(FX().wedText);$('#wedNote').textContent=tx(FX().wedNote);$('#hourT').textContent=tx(FX().hourText);
  const c=FX().hours.filter(h=>docBy(h.doc)),n={};let k=`<circle r="150" fill="#fbfcf1"/><path d="${sector(0,150,270,450)}" fill="#3b3550"/><circle r="150" fill="none" stroke="#25303b" stroke-width="3"/>`;for(let h=0;h<24;h++){const[x,y]=pt(150,h*15),[u,v]=pt(h%6?142:134,h*15);k+=`<path d="M${x} ${y}L${u} ${v}" stroke="${h>=18||h<=6?'#cfc6de':'#25303b'}" stroke-width="${h%6?1.5:3}"/>`}
  [[0,'0'],[6,'6'],[12,'12'],[18,'18']].forEach(([h,s])=>{const[x,y]=pt(114,h*15);k+=`<text x="${x}" y="${+y+(h==6||h==18?-9:6)}" text-anchor="middle" font-size="18" font-weight="600" style="fill:${h==12?'#25303b':'#fff'}">${s}</text>`});
- c.forEach(h=>{const m=n[h.h]=(n[h.h]||0)+1,a=h.h*15,[x,y]=pt(158+m*21-21,a),R=+x>=0,[tx1,ty]=pt(182+(m-1)*24,a),c1=h.kind=='birth'?'#a6bf88':'none';k+=`<g data-j="${h.doc}" data-d="" role="button" tabindex="0" aria-label="${esc(tx(h))}">${m==1?`<path d="M0 0L${pt(140,a)}" stroke="#b52d50" stroke-width="2.5"/>`:''}<circle class="hot" cx="${x}" cy="${y}" r="7" fill="#b52d50" stroke="#fbfcf1" stroke-width="2"/><text x="${(+tx1)+(h.dx||0)}" y="${(+ty)+6+(h.dy||0)}" text-anchor="${Math.abs(+x)<20?'middle':R?'start':'end'}" font-size="16" font-weight="600">${esc(tx(h))}</text></g>`});k+='<circle r="7" fill="#b52d50"/>';$('#hourSvg').innerHTML=k}
+ c.forEach(h=>{const m=n[h.h]=(n[h.h]||0)+1,a=h.h*15,[x,y]=pt(158+m*21-21,a),R=+x>=0,[tx1,ty]=pt(182+(m-1)*24,a),c1=h.kind=='birth'?'#a6bf88':'none';k+=`<g data-j="${h.doc}" role="button" tabindex="0" aria-label="${esc(tx(h))}">${m==1?`<path d="M0 0L${pt(140,a)}" stroke="#b52d50" stroke-width="2.5"/>`:''}<circle class="hot" cx="${x}" cy="${y}" r="7" fill="#b52d50" stroke="#fbfcf1" stroke-width="2"/><text x="${(+tx1)+(h.dx||0)}" y="${(+ty)+6+(h.dy||0)}" text-anchor="${Math.abs(+x)<20?'middle':R?'start':'end'}" font-size="16" font-weight="600">${esc(tx(h))}</text></g>`});k+='<circle r="7" fill="#b52d50"/>';$('#hourSvg').innerHTML=k}
 
 /* ---- story ---- */
 let sc=0,run=0,held=false,voice=false,stT=null,mdl=null;
@@ -711,13 +714,14 @@ document.addEventListener('fullscreenchange',()=>{if(mdl&&!document.fullscreenEl
 let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(()=>{if(D&&!mdl)loom()},200)});
 
 window.ALBUM=d=>{if(ALL&&ALL.v==d.v)return;const init=!ALL,old=ALL;ALL=d;D=cut(d);
- if(init){let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(D.docs.find(x=>'#'+x.id==location.hash)||D.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
- else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(d.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=D.docs[0].id;doc()}}};
+ if(init){const h=d.docs.find(x=>'#'+x.id==location.hash);if(h&&!D.docs.includes(h)){SD=0;D=d;link()}let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(h||D.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
+ else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(D.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=D.docs[0].id;doc()}}};
 function pull(){const s=document.createElement('script');s.src='data.js?t='+Date.now();s.onload=s.onerror=()=>s.remove();document.head.append(s)}
-pull();
+sideBar();pull();
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
- if(x=q('#lang button')){hush();L=x.dataset.l;store.set('album-l',L);first=false;all();doc();return}
+ if(x=q('#lang button')){hush();L=x.dataset.l;store.set('album-l',L);if(!ALL)return sideBar();first=false;all();doc();return}
  if(x=q('[data-side]'))return setSide(+x.dataset.side);
+ if(!ALL)return;
  if(x=q('[data-v]'))return setView(x.dataset.v);
  if(q('#full')){document.fullscreenElement?document.exitFullscreen():$('#top').requestFullscreen?.();return}
  if(q('[data-back]'))return pick(null);
