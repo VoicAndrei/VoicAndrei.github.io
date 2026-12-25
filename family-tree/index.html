@@ -492,7 +492,7 @@ body.showing{overflow:hidden}
 #worldL dt b{color:var(--stamp);font-size:30px;margin-right:4px}
 #worldL dd{margin:0 0 6px;max-width:40ch}
 </style>
-<link rel="preload" as="script" href="data.js?v=814fcd07eb">
+<link rel="preload" as="script" href="data.js?v=01eb242fbd">
 </head>
 <body>
 <header class="top woven" id="top"><div class="bar0"><div class="sideBox"><div class="seg" id="side" role="group"><button data-side="0"></button><button data-side="2"></button><button data-side="3"></button></div><label class="allv"><input type="checkbox" id="allv"><span id="allvT"></span></label></div><div class="tools"><button class="plainInk go" id="goStory"></button><button class="plainInk" id="goWork" aria-pressed="false"></button><div class="seg" id="view"><button data-v="tree"></button><button data-v="wheel"></button></div><button class="plainInk" id="full"></button><div class="seg" id="lang"><button data-l="ro">Română</button><button data-l="en">English</button></div></div></div>
@@ -917,7 +917,7 @@ let wdz;addEventListener('resize',()=>{clearTimeout(wdz);wdz=setTimeout(()=>{if(
 window.ALBUM=d=>{if(ALL&&ALL.v==d.v)return;$('#wait')?.remove();const init=!ALL,old=ALL;ALL=d;D=cut(d);
  if(init){const h=d.docs.find(x=>'#'+x.id==location.hash);if(h&&!D.docs.includes(h)){SD=0;D=d;link()}let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(h||D.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
  else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(D.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=D.docs[0].id;doc()}}};
-function pull(){const s=document.createElement('script');s.src='data.js?v=814fcd07eb';s.onload=()=>s.remove();s.onerror=()=>{s.remove();if(!ALL)setTimeout(pull,3000)};document.head.append(s)}
+function pull(){const s=document.createElement('script');s.src='data.js?v=01eb242fbd';s.onload=()=>s.remove();s.onerror=()=>{s.remove();if(!ALL)setTimeout(pull,3000)};document.head.append(s)}
 sideBar();pull();
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
  if(x=q('#lang button')){hush();L=x.dataset.l;store.set('album-l',L);if(!ALL)return sideBar();first=false;all();doc();return}
