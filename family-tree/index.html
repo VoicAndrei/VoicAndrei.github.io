@@ -395,10 +395,70 @@ body.showing{overflow:hidden}
 @media(min-width:1181px){.asTree h1{font-size:clamp(23px,2.05vw,46px)!important;gap:.45em}}
 @media(min-width:1181px) and (max-width:1500px){.tools{gap:7px}#side button,.tools button{font-size:15.5px!important;padding-left:11px!important;padding-right:11px!important}}
 @media(max-width:480px){#side{width:100%}#side button{flex:auto;padding-left:6px;padding-right:6px;font-size:15.5px;text-align:center;white-space:nowrap}}
+
+/* ---------- the whole family: every couple is a house, the children at the windows, the parents at the base ---------- */
+.allv{display:inline-flex;align-items:center;gap:10px;background:var(--sheet);border:1.5px solid var(--ink);border-radius:3px;padding:6px 14px;min-height:40px;line-height:1.3;cursor:pointer}
+.allv:hover{background:#fff}.allv input{width:20px;height:20px;margin:0;accent-color:var(--violet);flex:none}
+.allv:has(input:focus-visible){outline:3px solid var(--violet);outline-offset:2px}
+.sideBox{display:flex;gap:10px;flex-wrap:wrap}
+#village{display:none}
+.asAll #village{display:block;padding:0 clamp(14px,2.6vw,48px) 60px}
+.asAll>.wrap{display:none!important}
+.asAll .bar0{position:static;padding:20px clamp(14px,2.6vw,48px) 0;flex-wrap:wrap}
+.vhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px clamp(20px,4vw,64px);align-items:end;padding:26px 0 6px}
+.vhead h1{position:static!important;display:block!important;font-size:clamp(32px,4vw,60px)!important}.vhead p{margin:10px 0 0;font-size:18px;max-width:64ch}
+.vhead .key{grid-template-columns:repeat(2,auto);gap:6px 26px;margin:0}
+.kwin{width:30px;height:26px;flex:none;border:2px solid var(--ink);border-radius:9px 9px 0 0;background:#fbfcf1}
+.street{position:relative}
+#smoke{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#smoke path{fill:none;stroke:#fbfcf1;stroke-width:7;stroke-linecap:round;opacity:.9;transition:opacity .2s}
+#smoke path.on{stroke:var(--violet);stroke-width:5}
+.kinOn #smoke path:not(.on){opacity:.35}
+.vrow{position:relative;padding-top:58px}
+.vrow h2{position:relative;font-size:clamp(20px,1.7vw,27px);margin-bottom:34px;width:fit-content;background:var(--paper);padding:2px 12px 4px 0}
+.vhouses{display:flex;flex-wrap:wrap;justify-content:center;gap:46px 26px;align-items:flex-end}
+.house{--n:2;position:relative;flex:none;width:max(232px,calc(var(--n)*102px + 18px));scroll-margin:120px;transition:opacity .2s}
+.roof{position:relative;height:36px;margin:0 -9px;background:var(--stamp);clip-path:polygon(0 100%,22px 0,calc(100% - 22px) 0,100% 100%);color:#fff;font:700 17px/36px var(--head);text-align:center}
+.chim{position:absolute;top:-15px;width:17px;height:20px;margin-left:-8.5px;background:#7d1d37;border-top:4px solid var(--ink)}
+.walls{background:#f8f9ea;border:2px solid var(--ink);border-top:0;border-bottom:0;padding:12px 8px 10px;display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:center}
+.kid{width:94px;min-height:62px;background:#fff;border:2px solid var(--ink);border-radius:26px 26px 0 0;padding:10px 3px 5px;text-align:center;font-size:15px;line-height:1.16;font-weight:600;position:relative;display:flex;flex-direction:column;justify-content:center;hyphens:none}
+.kid small,.folk small{display:block;font-weight:400;font-size:13.5px;margin-top:2px}
+.kid.lit{background:#ffd873}
+.kid.likely{background-image:repeating-linear-gradient(45deg,rgba(43,63,58,.13) 0 3px,transparent 3px 9px)}
+.kid.un{border-style:dashed;font-weight:400}
+.kid:hover,.folk button:hover{outline:3px solid var(--violet);outline-offset:0}
+.kid i,.folk i{position:absolute;right:-3px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--stamp);border:1.5px solid #fff}
+.kid.long{font-size:13.5px;padding-left:0;padding-right:0}
+.folk{background:var(--ink);color:#f3f5e6;display:flex;min-height:58px}
+.folk i{right:4px;top:4px}
+.folk button,.folk span.no{flex:1 1 0;min-width:0;padding:7px 9px;text-align:center;font-weight:600;font-size:16px;line-height:1.16;position:relative}
+.folk span.no{font-weight:400;align-self:center}
+.folk button+button{border-left:1.5px dotted #8c97a0}
+.folk .likely::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 3px,transparent 3px 9px);pointer-events:none}
+.kid.sel,.folk .sel{outline:4px solid var(--violet);outline-offset:0;z-index:1}
+.kid.via,.folk .via{box-shadow:0 0 0 4px var(--violet)}
+.kinOn .house:not(.on)::after{content:"";position:absolute;inset:-16px -9px 0;background:rgba(217,224,192,.62);pointer-events:none;z-index:2}
+.house.flash .roof{animation:kinFlash 1s 2}@keyframes kinFlash{50%{background:var(--violet)}}
+#kinSheet{display:none}
+.asAll #kinSheet.open{display:block;position:sticky;z-index:20;margin:40px 0 0 auto;bottom:24px;width:min(440px,100%);max-height:min(62vh,560px);overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:20px 22px;box-shadow:0 10px 34px rgba(37,48,59,.3)}
+#kinSheet h3{font-size:25px;padding-right:46px;margin-bottom:4px}#kinSheet p{margin-bottom:.6em}
+#kinSheet .x{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:28px;text-align:center}
+#kinSheet .go2{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}#kinSheet .go2 button{border:1.5px solid var(--ink);border-radius:3px;padding:7px 12px;min-height:40px}#kinSheet .go2 button:hover{background:var(--paper)}
+@media(max-width:900px){.vhead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .vhouses{gap:44px 22px}.house{width:max(210px,calc(min(var(--n),3)*102px + 18px));max-width:100%}
+ .vhead .key{grid-template-columns:1fr}
+ #smoke path:not(.on),.chim,.vhead .sm{display:none}
+ .vrow{padding-top:44px}.vrow h2{margin-bottom:28px}
+ .asAll #kinSheet.open{margin:30px -14px 0;bottom:0;width:auto;max-height:52vh;border-width:2px 0 0;border-radius:0;padding:16px 18px 22px}
+}
+@media print{#kinSheet,.allv{display:none!important}}
+.asAll #view [aria-pressed=true]{background:transparent;color:inherit}.asAll #view button:hover{background:#fff}
 </style>
 </head>
 <body>
-<header class="top woven" id="top"><div class="bar0"><div class="seg" id="side" role="group"><button data-side="0"></button><button data-side="2"></button><button data-side="3"></button></div><div class="tools"><button class="plainInk go" id="goStory"></button><button class="plainInk" id="goWork" aria-pressed="false"></button><div class="seg" id="view"><button data-v="tree"></button><button data-v="wheel"></button></div><button class="plainInk" id="full"></button><div class="seg" id="lang"><button data-l="ro">Română</button><button data-l="en">English</button></div></div></div>
+<header class="top woven" id="top"><div class="bar0"><div class="sideBox"><div class="seg" id="side" role="group"><button data-side="0"></button><button data-side="2"></button><button data-side="3"></button></div><label class="allv"><input type="checkbox" id="allv"><span id="allvT"></span></label></div><div class="tools"><button class="plainInk go" id="goStory"></button><button class="plainInk" id="goWork" aria-pressed="false"></button><div class="seg" id="view"><button data-v="tree"></button><button data-v="wheel"></button></div><button class="plainInk" id="full"></button><div class="seg" id="lang"><button data-l="ro">Română</button><button data-l="en">English</button></div></div></div>
+<div id="village"></div>
 <div class="wrap hero"><div class="txt"><h1 id="h1"></h1><div class="key0" id="key"></div><div class="sheet" id="sheet" aria-live="polite"></div></div><div class="fig"><div id="treeBox"><svg id="tree"></svg></div><svg id="rose" viewBox="-535 -535 1070 1070"></svg></div></div>
 <div class="wrap" style="display:block;min-height:0;padding-top:0"><div class="under" id="under"></div><details class="asList" id="asList"><summary></summary><div class="fam" id="fam"></div></details></div></header>
 <main>
@@ -453,8 +513,8 @@ const TS={2:{ro:{intro:'Două familii și actele lor vechi. Andrei e în mijloc,
 const sideOf=s=>{while(s>3)s>>=1;return s==1?0:s},ofSide=s=>!SD||!s||s==SD;
 function cut(A){if(!SD)return A;const F=A.features,slot=Object.fromEntries(A.people.map(p=>[p.id,p.slot])),ok=id=>(F?.sides?.[id]??A.docs.find(d=>d.id==id)?.people.map(p=>sideOf(slot[p]||0)).find(Boolean))==SD,X={...A,people:A.people.filter(p=>ofSide(sideOf(p.slot))),docs:A.docs.filter(d=>ok(d.id)),signatures:A.signatures.filter(x=>ok(x.doc)),looking:A.looking.filter(x=>ofSide(x.side)),notours:A.notours.filter(x=>ofSide(x.side))};
  if(F){const{first:f,...txt}=F.bySide[SD],who=F.work.who.filter(w=>ofSide(w.pl=='T'?2:3));X.features={...F,...txt,lives:F.lives.filter(l=>ofSide(/^(Voic|Muntean)$/.test(l.fam)?2:3)),scenes:[f,...F.scenes.slice(1)],work:{...F.work,who,n:who.filter(w=>w.at[0].d).length}}}return X}
-function sideBar(){$('#side').setAttribute('aria-label',t('sideL'));document.querySelectorAll('[data-side]').forEach((b,i)=>{b.textContent=t('sides')[i];b.setAttribute('aria-pressed',+b.dataset.side==SD)})}
-const link=()=>{try{history.replaceState(null,'',location.pathname+['','','?side=aurel','?side=anca'][SD])}catch(e){}};
+function sideBar(){kinBar();$('#side').setAttribute('aria-label',t('sideL'));document.querySelectorAll('[data-side]').forEach((b,i)=>{b.textContent=t('sides')[i];b.setAttribute('aria-pressed',+b.dataset.side==SD)})}
+const link=()=>{try{history.replaceState(null,'',location.pathname+(q=>q.length?'?'+q.join('&'):'')([['','','side=aurel','side=anca'][SD],KIN?'toti=1':''].filter(Boolean)))}catch(e){}};
 function setSide(v){SD=v;link();if(!ALL)return sideBar();hush();D=cut(ALL);sel=null;same=null;wk=null;first=false;const was=cur;if(!D.docs.some(d=>d.id==cur))cur=D.docs[0].id;all();if(cur!=was)doc()}
 /* ---------- wheel ---------- */
 let R=[0,66,128,202,288,392,520];const rad=a=>a*Math.PI/180,pt=(r,a)=>[(r*Math.sin(rad(a))).toFixed(2),(-r*Math.cos(rad(a))).toFixed(2)];
@@ -516,7 +576,7 @@ function sheet(){const p=sel&&P(sel),sw=(st,c)=>`<svg width="34" height="22"><re
  $('#top').classList.toggle('picked',!!p);if(!p){$('#sheet').innerHTML='';return}
  const ds=docsOf(p.id);
  $('#sheet').innerHTML=`<h3>${esc(p.name)}</h3><p class="why">${[yrs(p.years),t(p.status)].filter(Boolean).map(esc).join('. ')}.</p><p>${esc(p[L])}</p>${jobLine(p.id)}${ds.length?`<p class="ap">${t('acts')}:</p><ul class="acts">${ds.map(d=>`<li><button data-d="${d.id}"><img src="img/${d.pages[0].thumb}" alt=""><span>${esc(d.title[L])}, ${d.date.slice(0,4)}</span></button></li>`).join('')}</ul>`:''}${view=='tree'?`<button class="x" data-back aria-label="${t('close')}">×</button>`:`<p style="margin-top:18px"><button class="link" data-back>${t('back')}</button></p>`}`}
-function pick(id,go){sel=id;sheet();mark();if(go&&innerWidth<1181)$('#sheet').scrollIntoView({block:'center'})}
+function pick(id,go){if(KIN&&!id)return kinPick(null);sel=id;sheet();mark();if(go&&innerWidth<1181)$('#sheet').scrollIntoView({block:'center'})}
 function family(){$('#asList summary').textContent=t('list');const F=[['Voic',4,[8,9,16,17,18,19]],['Muntean',5,[10,11,20,21,22,23,40,41,42,43,44,45,46,47]],['Stoicescu',6,[12,13,24,25,26,27,48,49,50,51,52,53,104,105,106]],['Sîrghe',7,[14,15,28,29,30,31,56,57,112,113,114,115,58,59]]].filter(f=>D.people.some(p=>p.slot==f[1]));
  $('#h1').innerHTML=F.map(f=>`<button data-p="${D.people.find(p=>p.slot==f[1]).id}">${f[0]}</button>`).join('');
  $('#fam').innerHTML=F.map(f=>`<div><h3>${f[0]}</h3><ul>${[f[1],...f[2]].map(s=>D.people.find(p=>p.slot==s)).filter(Boolean).map(p=>`<li style="padding-left:${(Math.floor(Math.log2(p.slot))-2)*16}px"><button data-p="${p.id}">${esc(p.name)} <small>${esc(yrs(p.years))}</small></button></li>`).join('')}</ul></div>`).join('')}
@@ -540,7 +600,7 @@ function lay(play){const d=D.docs.find(x=>x.id==cur),w=$('.scroll');if(!w)return
 function line(k,from){document.querySelectorAll('.ln.on,.lines .on').forEach(e=>e.classList.remove('on'));if(!k)return;const a=$(`.ln[data-k="${k}"]`),b=$(`.lines [data-k="${k}"]`);if(!a||!b)return;a.classList.add('on');b.classList.add('on');
  const ol=$('.lines');if(from!='list'&&ol.scrollHeight>ol.clientHeight+4)ol.scrollTop=b.offsetTop-ol.clientHeight*.4;
  if(from=='list'){const r=a.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-20)a.scrollIntoView({block:'center',inline:'nearest'})}}
-function open(id,go){hush();cur=id;big=false;fresh.delete(id);store.set('album-seen',JSON.stringify(ALL.docs.map(d=>d.id).filter(x=>!fresh.has(x))));film();doc();if(go)$('#doc').scrollIntoView();$(`#film [data-d="${id}"]`)?.scrollIntoView({block:'nearest',inline:'center'})}
+function open(id,go){hush();if(KIN&&kinSel)kinPick(null);cur=id;big=false;fresh.delete(id);store.set('album-seen',JSON.stringify(ALL.docs.map(d=>d.id).filter(x=>!fresh.has(x))));film();doc();if(go)$('#doc').scrollIntoView();{const f=$('#film'),x=$(`#film [data-d="${id}"]`);if(x)f.scrollLeft=x.offsetLeft-f.offsetLeft-(f.clientWidth-x.offsetWidth)/2}}
 function hush(){if(window.speechSynthesis)speechSynthesis.cancel();const b=$('#say');if(b)b.textContent=t('say')}
 function say(){if(!window.speechSynthesis)return;if(speechSynthesis.speaking){hush();return}const d=D.docs.find(x=>x.id==cur),v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(L));const u=new SpeechSynthesisUtterance(d.title[L]+'. '+d.story[L]+' '+(d.proof?d.proof[L]:''));u.lang=L=='ro'?'ro-RO':'en-GB';if(v)u.voice=v;u.rate=.92;u.onend=hush;speechSynthesis.speak(u);$('#say').textContent=t('stop')}
 
@@ -556,7 +616,7 @@ function rest(){document.documentElement.lang=L;document.title=t('title');docume
  $('#look').innerHTML=D.looking.map(x=>`<li>${esc(x[L])}</li>`).join('');$('#not').innerHTML=D.notours.map(x=>`<li>${esc(x[L])} ${x.doc?`<a href="#doc" data-d="${x.doc}">${t('see')}</a>`:(x.file?`<a target="_blank" href="${encodeURI(x.file)}">${t('see')}</a>`:'')}</li>`).join('');
  $('#end').textContent=t('upd')+new Date(D.updated).toLocaleString(L=='ro'?'ro-RO':'en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.';const ar=x=>`<a target="_blank" rel="noopener" href="https://descopera.arhivelenationale.ro/">${x}</a>`,cc='<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ro">CC BY-NC-ND 4.0</a>';
  $('#end').insertAdjacentHTML('beforeend','<br>'+(L=='ro'?`Imaginile actelor sunt din registrele păstrate la ${ar('Arhivele Naționale ale României')}. Portalul arhivei anunță că datele sale sunt distribuite sub licența ${cc}. Unele imagini arată doar actul familiei, nu toată pagina.`:`The images of the records come from registers kept by the ${ar('National Archives of Romania')}. The archive's portal says its data is distributed under the ${cc} licence. Some images show only the family's record, not the whole page.`))}
-function all(){sideBar();wheel();tree();setView(view);family();film();rest();extras()}
+function all(){sideBar();wheel();tree();setView(view);family();film();rest();extras();if(KIN)village()}
 
 /* ====================  features built on the data (features.json)  ==================== */
 Object.assign(T.ro,{sides:['Toată familia','Partea lui Aurel','Partea Ancăi'],sideL:'Ce parte a familiei se vede',story:'Povestea',again:'Nume care se repetă',againP:'Apasă pe un prenume și vezi cine l-a mai purtat.',gens:'Câți strămoși știm',gen:['părinți','bunici','străbunici','a 4-a generație','a 5-a generație','a 6-a generație'],of:'din',
@@ -696,7 +756,7 @@ function hold(){held=!held;SH().classList.toggle('held',held);SH().querySelector
 function extras(){if(!FX())return;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#goStory').textContent=t('story');badge();$('#huntI').placeholder=t('huntPh');$('#tries').innerHTML=FX().tries.filter(x=>{const r=new RegExp(x.re);return D.docs.some(d=>d.pages.some(p=>p.lines.some(l=>r.test(flat((l.p||'')+' '+l.w+' '+l[L])))))}).map(x=>`<button data-try="${esc(x.t)}">${esc(x.t)}</button>`).join('');
  under();work();loom();time(false);pens();wall();when();if(q0)hunt(q0)}
 document.addEventListener('click',e=>{const q=s=>e.target.closest?.(s);let x;
- if(q('#goStory'))return openShow('story');if(q('#goWork')){jobsOn=!jobsOn;store.set('album-w',jobsOn?'1':'');if(jobsOn&&view!='tree')setView('tree');first=false;tree();sheet();badge();return}
+ if(q('#goStory'))return openShow('story');if(q('#goWork')){if(KIN){setKin(false);jobsOn=false}jobsOn=!jobsOn;store.set('album-w',jobsOn?'1':'');if(jobsOn&&view!='tree')setView('tree');first=false;tree();sheet();badge();return}
  if(x=q('[data-w]')){wk=+x.dataset.w;work(x);return}
  if(x=q('[data-sh]')){const a=x.dataset.sh;if(a=='close')closeShow();if(a=='next')scene(sc+1);if(a=='prev')scene(sc-1);if(a=='hold')hold();if(a=='voice'){voice=!voice;scene(sc)}return}
  if(x=q('[data-go]'))return scene(+x.dataset.go);
@@ -713,6 +773,60 @@ document.addEventListener('keydown',e=>{if(mdl){if(e.key=='Escape'){closeShow()}
 document.addEventListener('fullscreenchange',()=>{if(mdl&&!document.fullscreenElement&&openShow.fs)closeShow();openShow.fs=mdl&&document.fullscreenElement==SH();if(mdl=='story'&&openShow.fs)setTimeout(()=>scene(sc),250)});
 let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(()=>{if(D&&!mdl)loom()},200)});
 
+/* ---------- the whole family: houses ---------- */
+let KIN=store.get('album-k')=='1'||new URLSearchParams(location.search).has('toti'),kinSel=null;
+const kinDe=n=>n+(n%100==0||n%100>19?' de':'');
+Object.assign(T.ro,{kinBox:'Cu frați, surori și veri',kinT:'Toată familia',kinP:(n,h)=>`${kinDe(n)} oameni în ${kinDe(h)} case. În ferestre sunt copiii, iar jos, la temelie, părinții lor.<span class="sm"> Din hornul casei părintești, fumul urcă spre casa pe care copilul a avut-o mai târziu.</span> Apasă pe un nume ca să vezi drumul până la Andrei.`,
+ kinRowS:{2:['','','Tatăl lui Andrei, fratele și verișoara'],3:['','Andrei și fratele lui','Mama lui Andrei','Părinții Ancăi']},kinRow:['','Andrei, fratele și verii','Părinții lui Andrei, frații și verii lor','Bunicii și frații lor','Străbunicii și frații lor','A 4-a generație','A 5-a generație'],kinK:['Strămoșii lui Andrei','Frați, surori, veri','Legătură doar probabilă','Are un document pe pagină'],
+ kinHome:'Casa părinților',kinOwn:'Casa lor',kinNo:'Părinți necunoscuți'});
+Object.assign(T.en,{kinBox:'With siblings and cousins',kinT:'The whole family',kinP:(n,h)=>`${n} people in ${h} houses. The children are at the windows and their parents are at the base.<span class="sm"> From the chimney of the parents' house, smoke rises to the house the child had later.</span> Press a name to see the way to Andrei.`,
+ kinRowS:{2:['','',"Andrei's father, his brother and cousin"],3:['','Andrei and his brother',"Andrei's mother","Anca's parents"]},kinRow:['','Andrei, his brother and cousins',"Andrei's parents, their siblings and cousins",'Grandparents and their siblings','Great-grandparents and their siblings','4th generation','5th generation'],kinK:["Andrei's ancestors",'Siblings and cousins','Link only probable','Has a document on this page'],
+ kinHome:"Parents' house",kinOwn:'Their own house',kinNo:'Parents unknown'});
+const relOf=id=>ALL.kin.people.find(p=>p.id==id),kinP=id=>ALL.people.find(p=>p.id==id)||relOf(id);
+const kinDocs=id=>D.docs.filter(d=>d.people.includes(id)||relOf(id)?.docs.includes(d.id));
+const kinShown=id=>{const p=ALL.people.find(x=>x.id==id);return!p||ofSide(sideOf(p.slot))};
+const kinHouses=()=>ALL.kin.houses.filter(h=>!SD||!h.side||h.side==SD);
+const kinName=p=>{const w=p.name.split(' ').map(x=>x.replace(/~/g,' '));return{g:w.length>1?w.slice(0,-1).join(' '):w[0],s:w.length>1?w.at(-1):'',all:w.join(' ')}};
+const KEN={'O soră':'A sister','Un băiat':'A boy','Un frate':'A brother','Frați de tată':'Half-siblings','Două soții':'Two wives','Prima soție':'First wife'},kinSay=s=>L=='en'?KEN[s]||s:s;
+function kinPath(id){/* the way from a person to Andrei, house by house */
+ const H=kinHouses(),set=new Set(),edges=new Set();let h=H.find(x=>x.kids.includes(id)),own=H.find(x=>x.parents.includes(id)),g=0;
+ if(own)set.add(own.id);if(own&&h)edges.add(h.id+'>'+own.id);
+ const direct=ALL.people.some(p=>p.id==id);let c=direct?own:h,via=[];if(h)set.add(h.id);
+ if(!c&&own)c=own;
+ while(c&&g++<9){set.add(c.id);if(c.kids.includes('andrei')){via.push('andrei');break}
+  let k=c.kids.find(x=>ALL.people.some(p=>p.id==x)&&H.some(y=>y.parents.includes(x)));
+  if(!k){const q=c.parents.find(x=>H.some(y=>y.kids.includes(x)));if(!q)break;const up=H.find(y=>y.kids.includes(q));edges.add(up.id+'>'+c.id);via.push(q);c=up;continue}
+  const n=H.find(y=>y.parents.includes(k));edges.add(c.id+'>'+n.id);via.push(k);c=n}
+ return{set,edges,via}}
+function village(){const V=$('#village');if(!ALL?.kin)return;const H=kinHouses(),all=new Set();H.forEach(h=>[...h.parents,...h.kids].filter(kinShown).forEach(i=>all.add(i)));
+ const btn=(id,cls)=>{const p=kinP(id),n=kinName(p),rel=!!relOf(id),un=n.g=='?'||/~/.test(p.name)&&!n.s,own=cls=='kid',nm=own?p.short||kinSay(n.g):kinSay(n.all),y=yrs(p.years);
+  return`<button class="${cls} ${p.status}${own&&!rel?' lit':''}${un?' un':''}${own&&nm.length>11?' long':''}" data-kin="${id}">${esc(nm)}${y?`<small>${esc(y)}</small>`:''}${kinDocs(id).length?'<i></i>':''}</button>`};
+ const house=h=>{const ks=h.kids.filter(kinShown),ps=h.parents.filter(kinShown),n=ks.length,c=n<=4?n:n<=8?Math.ceil(n/2):5;
+  return`<div class="house" id="h-${h.id}" style="--n:${c}"><div class="roof">${esc(h.place)}</div><div class="walls">${ks.map(k=>btn(k,'kid')).join('')}</div><div class="folk">${ps.map(p=>btn(p,'')).join('')||`<span class="no">${t('kinNo')}</span>`}</div></div>`};
+ const rows=[...new Set(H.map(h=>h.row))].sort();
+ V.innerHTML=`<div class="vhead"><div><h1>${SD?t('sides')[SD-1]:t('kinT')}</h1><p>${t('kinP')([...all].filter(i=>i!='frativitregi'&&i!='sotiistefan').length,H.length)}</p></div><ul class="key">${['background:#ffd873','background:#fff','background:repeating-linear-gradient(45deg,#c9cfc2 0 3px,#fff 3px 9px)',''].map((s,i)=>`<li>${i<3?`<span class="kwin" style="${s}"></span>`:'<svg width="30" height="22"><circle cx="15" cy="11" r="6" fill="#b52d50"/></svg>'}${t('kinK')[i]}</li>`).join('')}</ul></div><div class="street"><svg id="smoke" aria-hidden="true"></svg>${rows.map(r=>`<section class="vrow"><h2>${t('kinRowS')[SD]?.[r]||t('kinRow')[r]}</h2><div class="vhouses">${H.filter(h=>h.row==r).map(house).join('')}</div></section>`).join('')}</div><div id="kinSheet" role="status"></div>`;
+ smoke();kinSheet()}
+function smoke(){const S=$('#village .street');if(!S||!KIN)return;const o=S.getBoundingClientRect(),H=kinHouses();if(!o.width)return;S.querySelectorAll('.chim').forEach(c=>c.remove());let s='';
+ H.forEach(h=>{const el=$('#h-'+h.id),r=el.getBoundingClientRect(),up=h.kids.filter(kinShown).flatMap(k=>H.filter(x=>x.parents.includes(k)).map(x=>[k,x])).map(([k,x])=>({k,x,at:el.querySelector(`.kid[data-kin="${k}"]`).getBoundingClientRect()})).sort((a,b)=>a.at.left-b.at.left);
+  up.forEach((u,i)=>{const same=up.slice(0,i).find(v=>v.k==u.k);let cx=u.at.left+u.at.width/2-r.left;if(same)cx=same.cx;else if(up.some((v,j)=>j<i&&Math.abs(v.cx-cx)<26))cx+=30;u.cx=cx;if(!same){const c=document.createElement('div');c.className='chim';c.style.left=cx+'px';el.prepend(c)}
+   const p=$('#h-'+u.x.id).querySelector(`.folk [data-kin="${u.k}"]`).getBoundingClientRect(),x0=r.left+cx-o.left,y0=r.top-o.top-17,x1=p.left+p.width/2-o.left,y1=p.bottom-o.top+5,d=y0-y1;
+   s+=`<path data-e="${h.id}>${u.x.id}" d="M${x0.toFixed(1)} ${y0.toFixed(1)}C${x0.toFixed(1)} ${(y0-Math.max(30,d*.45)).toFixed(1)} ${x1.toFixed(1)} ${(y1+Math.max(30,d*.45)).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}"/>`})});
+ $('#smoke').innerHTML=s;kinMark()}
+function kinMark(){const V=$('#village'),w=kinSel&&kinPath(kinSel);V.classList.toggle('kinOn',!!w);
+ V.querySelectorAll('.house').forEach(e=>e.classList.toggle('on',!!w&&w.set.has(e.id.slice(2))));
+ V.querySelectorAll('#smoke path').forEach(e=>e.classList.toggle('on',!!w&&w.edges.has(e.dataset.e)));
+ V.querySelectorAll('[data-kin]').forEach(e=>{e.classList.toggle('sel',e.dataset.kin==kinSel);e.classList.toggle('via',!!w&&w.via.includes(e.dataset.kin)&&e.dataset.kin!=kinSel)})}
+function kinSheet(){const B=$('#kinSheet');if(!B)return;const p=kinSel&&kinP(kinSel);B.classList.toggle('open',!!p);if(!p){B.innerHTML='';return}
+ const ds=kinDocs(p.id),H=kinHouses(),a=H.find(h=>h.kids.includes(p.id)),b=H.find(h=>h.parents.includes(p.id)),n=kinName(p).all;
+ B.innerHTML=`<button class="x" data-back aria-label="${t('close')}">×</button><h3>${esc(n=='?'?(L=='ro'?'Nume necunoscut':'Name unknown'):kinSay(n))}</h3><p class="why">${[yrs(p.years),t(p.status)].filter(Boolean).map(esc).join('. ')}.</p><p>${esc(p[L])}</p>${a||b?`<div class="go2">${a?`<button data-home="${a.id}">${t('kinHome')}</button>`:''}${b?`<button data-home="${b.id}">${t('kinOwn')}</button>`:''}</div>`:''}${ds.length?`<p class="ap">${t('acts')}:</p><ul class="acts">${ds.map(d=>`<li><button data-d="${d.id}"><img src="img/${d.pages[0].thumb}" alt=""><span>${esc(d.title[L])}, ${d.date.slice(0,4)}</span></button></li>`).join('')}</ul>`:''}`;B.scrollTop=0}
+function kinPick(id){const sy=scrollY;kinSel=id==kinSel?null:id;kinMark();kinSheet();if(scrollY!=sy)scrollTo({top:sy,behavior:'instant'})}
+function kinBar(){$('#allvT').textContent=t('kinBox');$('#allv').checked=KIN;$('#top').classList.toggle('asAll',KIN)}
+function setKin(v){KIN=v;store.set('album-k',v?'1':'');kinSel=null;link();kinBar();if(!ALL)return;if(v)village();else setView(view)}
+document.addEventListener('change',e=>{if(e.target.id=='allv')setKin(e.target.checked)});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-kin]'),g=e.target.closest('[data-home]');if(x)return kinPick(x.dataset.kin);
+ if(g){const h=$('#h-'+g.dataset.home);h.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}});
+let kz;addEventListener('resize',()=>{clearTimeout(kz);kz=setTimeout(smoke,120)});document.fonts?.ready.then(()=>smoke());
+
 window.ALBUM=d=>{if(ALL&&ALL.v==d.v)return;const init=!ALL,old=ALL;ALL=d;D=cut(d);
  if(init){const h=d.docs.find(x=>'#'+x.id==location.hash);if(h&&!D.docs.includes(h)){SD=0;D=d;link()}let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(h||D.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
  else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(D.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=D.docs[0].id;doc()}}};
@@ -722,7 +836,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
  if(x=q('#lang button')){hush();L=x.dataset.l;store.set('album-l',L);if(!ALL)return sideBar();first=false;all();doc();return}
  if(x=q('[data-side]'))return setSide(+x.dataset.side);
  if(!ALL)return;
- if(x=q('[data-v]'))return setView(x.dataset.v);
+ if(x=q('[data-v]')){if(KIN)setKin(false);return setView(x.dataset.v)}
  if(q('#full')){document.fullscreenElement?document.exitFullscreen():$('#top').requestFullscreen?.();return}
  if(q('[data-back]'))return pick(null);
  if(x=q('[data-m]')){mode=x.dataset.m;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b==x));lay(true);return}
@@ -734,7 +848,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
  if(x=q('[data-p]'))return pick(x.dataset.p,true)});
 document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.classList?.contains('s')){e.preventDefault();pick(e.target.dataset.p,true)}if(e.key=='Escape')pick(null)});
 document.addEventListener('mouseover',e=>{const s=e.target.closest?.('.s');if(s)mark(+s.dataset.s);else if(e.target.closest?.('#rose,#tree')||e.relatedTarget?.closest?.('.s'))mark();const l=e.target.closest?.('.ln');if(l&&matchMedia('(hover:hover)').matches)line(l.dataset.k,'scan')});
-document.addEventListener('fullscreenchange',()=>setView(view));
+document.addEventListener('fullscreenchange',()=>{setView(view);smoke()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>lay(false),150)});
 </script>
 </body></html>
