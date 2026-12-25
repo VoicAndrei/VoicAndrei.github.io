@@ -454,11 +454,13 @@ body.showing{overflow:hidden}
 }
 @media print{#kinSheet,.allv{display:none!important}}
 .asAll #view [aria-pressed=true]{background:transparent;color:inherit}.asAll #view button:hover{background:#fff}
+.top:has(#wait)~main,.top:has(#wait) .tools,.top:has(#wait) .hero{visibility:hidden}
 </style>
+<link rel="preload" as="script" href="data.js?v=ffc9782c36">
 </head>
 <body>
 <header class="top woven" id="top"><div class="bar0"><div class="sideBox"><div class="seg" id="side" role="group"><button data-side="0"></button><button data-side="2"></button><button data-side="3"></button></div><label class="allv"><input type="checkbox" id="allv"><span id="allvT"></span></label></div><div class="tools"><button class="plainInk go" id="goStory"></button><button class="plainInk" id="goWork" aria-pressed="false"></button><div class="seg" id="view"><button data-v="tree"></button><button data-v="wheel"></button></div><button class="plainInk" id="full"></button><div class="seg" id="lang"><button data-l="ro">Română</button><button data-l="en">English</button></div></div></div>
-<div id="village"></div>
+<p id="wait" style="padding:90px clamp(18px,4vw,64px) 30px;font-size:22px;max-width:none">Se încarcă…</p><div id="village"></div>
 <div class="wrap hero"><div class="txt"><h1 id="h1"></h1><div class="key0" id="key"></div><div class="sheet" id="sheet" aria-live="polite"></div></div><div class="fig"><div id="treeBox"><svg id="tree"></svg></div><svg id="rose" viewBox="-535 -535 1070 1070"></svg></div></div>
 <div class="wrap" style="display:block;min-height:0;padding-top:0"><div class="under" id="under"></div><details class="asList" id="asList"><summary></summary><div class="fam" id="fam"></div></details></div></header>
 <main>
@@ -827,10 +829,10 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-kin]'),g=e
  if(g){const h=$('#h-'+g.dataset.home);h.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}});
 let kz;addEventListener('resize',()=>{clearTimeout(kz);kz=setTimeout(smoke,120)});document.fonts?.ready.then(()=>smoke());
 
-window.ALBUM=d=>{if(ALL&&ALL.v==d.v)return;const init=!ALL,old=ALL;ALL=d;D=cut(d);
+window.ALBUM=d=>{if(ALL&&ALL.v==d.v)return;$('#wait')?.remove();const init=!ALL,old=ALL;ALL=d;D=cut(d);
  if(init){const h=d.docs.find(x=>'#'+x.id==location.hash);if(h&&!D.docs.includes(h)){SD=0;D=d;link()}let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(h||D.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
  else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(D.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=D.docs[0].id;doc()}}};
-function pull(){const s=document.createElement('script');s.src='data.js?t='+Date.now();s.onload=s.onerror=()=>s.remove();document.head.append(s)}
+function pull(){const s=document.createElement('script');s.src='data.js?v=ffc9782c36';s.onload=()=>s.remove();s.onerror=()=>{s.remove();if(!ALL)setTimeout(pull,3000)};document.head.append(s)}
 sideBar();pull();
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
  if(x=q('#lang button')){hush();L=x.dataset.l;store.set('album-l',L);if(!ALL)return sideBar();first=false;all();doc();return}
