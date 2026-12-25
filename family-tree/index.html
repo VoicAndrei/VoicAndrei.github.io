@@ -456,7 +456,7 @@ body.showing{overflow:hidden}
 .asAll #view [aria-pressed=true]{background:transparent;color:inherit}.asAll #view button:hover{background:#fff}
 .top:has(#wait)~main,.top:has(#wait) .tools,.top:has(#wait) .hero{visibility:hidden}
 </style>
-<link rel="preload" as="script" href="data.js?v=ffc9782c36">
+<link rel="preload" as="script" href="data.js?v=3f22a56468">
 </head>
 <body>
 <header class="top woven" id="top"><div class="bar0"><div class="sideBox"><div class="seg" id="side" role="group"><button data-side="0"></button><button data-side="2"></button><button data-side="3"></button></div><label class="allv"><input type="checkbox" id="allv"><span id="allvT"></span></label></div><div class="tools"><button class="plainInk go" id="goStory"></button><button class="plainInk" id="goWork" aria-pressed="false"></button><div class="seg" id="view"><button data-v="tree"></button><button data-v="wheel"></button></div><button class="plainInk" id="full"></button><div class="seg" id="lang"><button data-l="ro">Română</button><button data-l="en">English</button></div></div></div>
@@ -595,7 +595,7 @@ function doc(){const d=D.docs.find(x=>x.id==cur);if(!d)return;const wide=d.pages
  <ol class="lines">${d.pages.map((p,i)=>(d.pages.length>1?`<li class="pg">${t('page')} ${i+1}</li>`:'')+p.lines.map((l,j)=>`<li><button data-k="${i}-${j}">${hid(l)?`<em data-sad>${t('sad')}</em>`:`<q lang="${d.lang}">${orig(l)}</q>${two(l[L])}${l.c!='high'?`<em>${t('unsure')}</em>`:''}`}</button></li>`).join('')).join('')}</ol></div><p class="meta" style="color:var(--bedsoft);font-size:15px;margin-top:22px">${esc(d.source)}</p>`;
  size();lay(false)}
 function size(){const d=D.docs.find(x=>x.id==cur),w=$('.scroll');if(!d||!w)return;w.style.maxHeight=big?'88vh':'';w.querySelectorAll('.scan').forEach(s=>s.style.width=big?(d.pages[0].ar>1.6?'190%':'175%'):'')}
-function lay(play){const d=D.docs.find(x=>x.id==cur),w=$('.scroll');if(!w)return;w.dataset.mode=mode;delete w.dataset.play;
+function lay(play){if(!D)return;const d=D.docs.find(x=>x.id==cur),w=$('.scroll');if(!w)return;w.dataset.mode=mode;delete w.dataset.play;
  if(mode!='o'){w.querySelectorAll('.ln').forEach(e=>{const[i,j]=e.dataset.k.split('-'),l=d.pages[i].lines[j];e.firstChild.innerHTML=mode=='w'?orig(l):two(l[L])});
   w.querySelectorAll('.scan').forEach((s,i)=>{const h=d.pages[i].h/100*s.clientHeight;s.querySelectorAll('.ln').forEach(e=>{let f=e.classList.contains('cell')?s.clientWidth*(d.pages[i].ar>1.6?.0145:.021):Math.min(h*.64,s.clientWidth*.0225);const q=e.firstChild;q.style.fontSize=f+'px';for(let n=0;n<16&&(q.offsetHeight>e.clientHeight+1||q.scrollWidth>e.clientWidth+1)&&f>5;n++){f*=.93;q.style.fontSize=f+'px'}})});
   if(play)requestAnimationFrame(()=>{w.dataset.play='1';setTimeout(()=>delete w.dataset.play,1400)})}}
@@ -832,7 +832,7 @@ let kz;addEventListener('resize',()=>{clearTimeout(kz);kz=setTimeout(smoke,120)}
 window.ALBUM=d=>{if(ALL&&ALL.v==d.v)return;$('#wait')?.remove();const init=!ALL,old=ALL;ALL=d;D=cut(d);
  if(init){const h=d.docs.find(x=>'#'+x.id==location.hash);if(h&&!D.docs.includes(h)){SD=0;D=d;link()}let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(h||D.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
  else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(D.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=D.docs[0].id;doc()}}};
-function pull(){const s=document.createElement('script');s.src='data.js?v=ffc9782c36';s.onload=()=>s.remove();s.onerror=()=>{s.remove();if(!ALL)setTimeout(pull,3000)};document.head.append(s)}
+function pull(){const s=document.createElement('script');s.src='data.js?v=3f22a56468';s.onload=()=>s.remove();s.onerror=()=>{s.remove();if(!ALL)setTimeout(pull,3000)};document.head.append(s)}
 sideBar();pull();
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
  if(x=q('#lang button')){hush();L=x.dataset.l;store.set('album-l',L);if(!ALL)return sideBar();first=false;all();doc();return}
