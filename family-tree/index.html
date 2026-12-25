@@ -455,8 +455,23 @@ body.showing{overflow:hidden}
 @media print{#kinSheet,.allv{display:none!important}}
 .asAll #view [aria-pressed=true]{background:transparent;color:inherit}.asAll #view button:hover{background:#fff}
 .top:has(#wait)~main,.top:has(#wait) .tools,.top:has(#wait) .hero{visibility:hidden}
+
+.road{background:var(--sheet);padding:clamp(44px,6vw,84px) 0}
+.road p{max-width:62ch;margin:12px 0 clamp(18px,3vw,36px)}
+#road svg{width:100%;height:auto;display:block}
+#road svg.nar{max-width:460px;margin:0 auto}
+#road .thr path{fill:none;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:1}
+#road.go .thr path{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s ease-in-out calc(var(--d)*2.2)}
+#road .stop rect{fill:#fff;stroke:var(--ink);stroke-width:3}
+#road .nar .stop rect{stroke-width:2}
+#road text{font-family:var(--body);font-weight:600;fill:var(--ink);stroke:var(--sheet);stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+#road .big text:not(.cap){font-family:var(--head);font-weight:700}
+#road text.cap{font-weight:400;fill:var(--soft)}
+#road .sea{fill:none;stroke:#7fb0c0;stroke-width:2.5;stroke-linecap:round}
+#road .seaT{font-weight:400;fill:#2f6f85;font-size:15px}
+#road .nar .seaT{font-size:11.5px}
 </style>
-<link rel="preload" as="script" href="data.js?v=3f22a56468">
+<link rel="preload" as="script" href="data.js?v=eaddd4a6ec">
 </head>
 <body>
 <header class="top woven" id="top"><div class="bar0"><div class="sideBox"><div class="seg" id="side" role="group"><button data-side="0"></button><button data-side="2"></button><button data-side="3"></button></div><label class="allv"><input type="checkbox" id="allv"><span id="allvT"></span></label></div><div class="tools"><button class="plainInk go" id="goStory"></button><button class="plainInk" id="goWork" aria-pressed="false"></button><div class="seg" id="view"><button data-v="tree"></button><button data-v="wheel"></button></div><button class="plainInk" id="full"></button><div class="seg" id="lang"><button data-l="ro">Română</button><button data-l="en">English</button></div></div></div>
@@ -471,6 +486,7 @@ body.showing{overflow:hidden}
 <section class="wall fx"><div class="wrap"><h2 data-t="wall"></h2><p data-t="wallP"></p><div id="wall"></div></div></section>
 <section class="names woven"><div class="wrap"><div><h2 data-t="signs"></h2><p data-t="signs1"></p><p data-t="signs2"></p><p class="why" data-t="signs3"></p></div><div class="sg" id="sg"></div><div class="pens" id="pens"></div></div></section>
 <section class="when fx"><div class="wrap"><div><h2 data-t="wed"></h2><p id="wedT"></p><div class="box"><svg id="wedSvg"></svg></div><p class="cap" id="wedLg" style="margin-top:12px"></p><p class="cap" id="wedNote"></p></div><div><h2 data-t="hours"></h2><p id="hourT"></p><svg id="hourSvg" viewBox="-300 -215 600 430"></svg></div></div></section>
+<section class="road fx"><div class="wrap"><h2 data-t="roadT"></h2><p id="roadP"></p><div id="road"></div></div></section>
 <section class="where woven" style="background-color:var(--paper)"><div class="wrap"><svg id="map" viewBox="6 4 706 500" role="img"></svg><div><h2 data-t="map"></h2><dl id="places"></dl></div></div></section>
 <section class="rest woven"><div class="wrap"><div><h2 data-t="look"></h2><ul id="look"></ul></div><div><h2 data-t="not"></h2><ul id="not"></ul></div></div></section>
 </main>
@@ -618,7 +634,7 @@ function rest(){document.documentElement.lang=L;document.title=t('title');docume
  $('#look').innerHTML=D.looking.map(x=>`<li>${esc(x[L])}</li>`).join('');$('#not').innerHTML=D.notours.map(x=>`<li>${esc(x[L])} ${x.doc?`<a href="#doc" data-d="${x.doc}">${t('see')}</a>`:(x.file?`<a target="_blank" href="${encodeURI(x.file)}">${t('see')}</a>`:'')}</li>`).join('');
  $('#end').textContent=t('upd')+new Date(D.updated).toLocaleString(L=='ro'?'ro-RO':'en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.';const ar=x=>`<a target="_blank" rel="noopener" href="https://descopera.arhivelenationale.ro/">${x}</a>`,cc='<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ro">CC BY-NC-ND 4.0</a>';
  $('#end').insertAdjacentHTML('beforeend','<br>'+(L=='ro'?`Imaginile actelor sunt din registrele păstrate la ${ar('Arhivele Naționale ale României')}. Portalul arhivei anunță că datele sale sunt distribuite sub licența ${cc}. Unele imagini arată doar actul familiei, nu toată pagina.`:`The images of the records come from registers kept by the ${ar('National Archives of Romania')}. The archive's portal says its data is distributed under the ${cc} licence. Some images show only the family's record, not the whole page.`))}
-function all(){sideBar();wheel();tree();setView(view);family();film();rest();extras();if(KIN)village()}
+function all(){sideBar();wheel();tree();setView(view);family();film();rest();extras();road();if(KIN)village()}
 
 /* ====================  features built on the data (features.json)  ==================== */
 Object.assign(T.ro,{sides:['Toată familia','Partea lui Aurel','Partea Ancăi'],sideL:'Ce parte a familiei se vede',story:'Povestea',again:'Nume care se repetă',againP:'Apasă pe un prenume și vezi cine l-a mai purtat.',gens:'Câți strămoși știm',gen:['părinți','bunici','străbunici','a 4-a generație','a 5-a generație','a 6-a generație'],of:'din',
@@ -829,10 +845,38 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-kin]'),g=e
  if(g){const h=$('#h-'+g.dataset.home);h.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}});
 let kz;addEventListener('resize',()=>{clearTimeout(kz);kz=setTimeout(smoke,120)});document.fonts?.ready.then(()=>smoke());
 
+/* ---------- the family's road: from the villages to today ---------- */
+const RC={V:'#9a6a14',M:'#5a823c',S:'#6d48ac',G:'#1c6c8c',P:'#4aa3b8'};
+/* id: [wide x, wide y, narrow x, narrow y, label side on wide screens] */
+const RP={secasel:[80,75,45,70],tau:[80,180,117,70],lipia:[80,300,190,70],prelipca:[80,400,262,70],boghis:[80,500,335,70],chisinau:[320,450,298,235,'d'],dumbraveni:[540,425,298,365,'u'],blaj:[600,128,81,510,'u'],buzau:[790,345,244,510,'d'],ontario:[1130,112,95,800,'u'],alba:[1130,270,250,800,'d']};
+/* thread, from, to, place of the thread among its neighbours */
+const RL=[['V','secasel','blaj',-.5],['M','tau','blaj',.5],['V','blaj','ontario',-.5],['M','blaj','ontario',.5],['V','blaj','alba',-2],['M','blaj','alba',-1],['S','lipia','buzau',-1],['G','prelipca','chisinau',-.5],['P','boghis','chisinau',.5],['G','chisinau','dumbraveni',-.5],['P','chisinau','dumbraveni',.5],['G','dumbraveni','buzau',0],['P','dumbraveni','buzau',1],['S','buzau','alba',0],['G','buzau','alba',1],['P','buzau','alba',2]];
+Object.assign(T.ro,{roadT:'Drumul familiei',roadP:['Cinci fire pleacă din sate, trec prin Blaj și Buzău și se întâlnesc la Alba Iulia. Două trec oceanul.','Două fire pleacă din satele de lângă Blaj. Se întâlnesc la Blaj, apoi merg mai departe: la Alba Iulia și peste ocean.','Trei fire pleacă din Lipia, Prelipca și Boghiș. Se întâlnesc la Buzău și ajung la Alba Iulia.'],sea:'Oceanul Atlantic',roadAlt:'Desen cu drumul familiei din sate până la Alba Iulia și Ontario'});
+Object.assign(T.en,{roadT:"The family's road",roadP:['Five threads leave the villages, pass through Blaj and Buzău and meet in Alba Iulia. Two of them cross the ocean.','Two threads leave the villages near Blaj. They meet in Blaj, then go on: to Alba Iulia and across the ocean.','Three threads leave Lipia, Prelipca and Boghiș. They meet in Buzău and reach Alba Iulia.'],sea:'Atlantic Ocean',roadAlt:"Drawing of the family's road from the villages to Alba Iulia and Ontario"});
+const roadSee='IntersectionObserver'in window?new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting){$('#road').classList.add('go');roadSee.disconnect()}}),{threshold:.25}):null;
+function wrapTo(s,n){const o=[''];s.split(' ').forEach(w=>{(o.at(-1)+' '+w).trim().length>n&&o.at(-1)?o.push(w):o[o.length-1]=(o.at(-1)+' '+w).trim()});return o}
+function road(){const B=$('#road'),R=FX()?.road;if(!B||!R)return;const nar=innerWidth<760,G=nar?5:11,ids=R.filter(s=>ofSide(s.side)).map(s=>s.id),by=Object.fromEntries(R.map(s=>[s.id,s]));
+ const at=(i,k)=>{const[a,b,c,d]=RP[i],o=k*G;return nar?[c+o,d]:[a,b+o]},n0=v=>+v.toFixed(1);
+ const ls=RL.filter(l=>ids.includes(l[1])&&ids.includes(l[2])),shift=SD==2?1.5:SD==3?-1:0;
+ const line=(l,i)=>{const e=l[2]=='alba'?l[3]+shift:l[3],[x0,y0]=at(l[1],l[1]=='chisinau'?l[3]:l[1]=='blaj'?(l[0]=='V'?-.5:.5):l[1]=='buzau'?l[3]-1:l[1]=='dumbraveni'?l[3]-.5:0),[x1,y1]=at(l[2],e),m=.55;
+  const d=nar?`M${n0(x0)} ${y0}C${n0(x0)} ${n0(y0+(y1-y0)*m)} ${n0(x1)} ${n0(y1-(y1-y0)*m)} ${n0(x1)} ${y1}`:`M${x0} ${n0(y0)}C${n0(x0+(x1-x0)*m)} ${n0(y0)} ${n0(x1-(x1-x0)*m)} ${n0(y1)} ${x1} ${n0(y1)}`;
+  return`<path pathLength="1" d="${d}" stroke="${RC[l[0]]}" stroke-width="${nar?4.2:9}" style="--d:${nar?y0/800:x0/1130}s"/>`};
+ const seaOn=ids.includes('ontario'),wave=nar?[0,1,2].map(i=>`<path class="sea" d="M20 ${640+i*11}q10-8 20 0t20 0t20 0t20 0t20 0t20 0"/>`).join('')+wrapTo(t('sea'),8).map((w,i)=>`<text class="seaT" x="20" y="${684+i*13}">${w}</text>`).join(''):[0,1,2].map(i=>`<path class="sea" d="M${858+i*17} 44q-12 13 0 26t0 26t0 26t0 26"/>`).join('')+`<text class="seaT" x="875" y="32" text-anchor="middle">${t('sea')}</text>`;
+ const stop=i=>{const s=by[i],[x,y]=nar?RP[i].slice(2):RP[i],big=/blaj|buzau|alba|ontario/.test(i),sd=RP[i][4],n=i=='blaj'?2:ls.filter(l=>l[1]==i).length>ls.filter(l=>l[2]==i).length?ls.filter(l=>l[1]==i).length:ls.filter(l=>l[2]==i).length,h=nar?9:Math.max(13,n*G/2+5),w=nar?Math.max(9,n*G/2+4):13;
+  const first=/secasel|tau|lipia|prelipca|boghis/.test(i),cap=wrapTo(s.p[L],nar?(i=='blaj'?17:i=='buzau'?13:i=='alba'?15:big?22:11):big?36:30),nm=tx(s),fs=nar?(big?16.5:12.5):big?26:21,cs=nar?(big?12.5:0):16.5,rows=cs?cap.length:0;
+  let X=x,Y,A='middle';
+  if(nar){if(first)Y=y-20;else if(i=='alba'||i=='ontario')Y=y+32;else{X=x+(i=='blaj'||i=='buzau'?w+7:w+6);A='start';Y=y-(rows-1)*7-2}if(i=='chisinau'||i=='dumbraveni'){X=x+w+6;A='start'}if(i=='buzau'){X=x+w+7}}
+  else if(first){X=x-13;A='start';Y=y-h-10-rows*20}else if(sd=='u')Y=y-h-(big?15:12)-rows*20;else Y=y+h+28;
+  return`<g class="stop${big?' big':''}"><rect x="${n0(x-w)}" y="${n0(y-h)}" width="${n0(2*w)}" height="${n0(2*h)}" rx="${nar?9:13}"/><text x="${n0(X)}" y="${n0(Y)}" text-anchor="${A}" font-size="${fs}">${esc(nm)}</text>${cs?cap.map((c,j)=>`<text class="cap" x="${n0(X)}" y="${n0(Y+(j+1)*(nar?15:20)+(big?3:0))}" text-anchor="${A}" font-size="${cs}">${esc(c)}</text>`).join(''):''}</g>`};
+ const box=nar?(SD==2?'-10 30 350 865':SD==3?'80 30 310 865':'0 30 390 865'):(SD==2?'50 10 1220 365':SD==3?'50 225 1220 310':'50 10 1220 525');
+ B.innerHTML=`<svg viewBox="${box}" role="img" aria-label="${t('roadAlt')}" class="${nar?'nar':''}">${seaOn?wave:''}<g class="thr">${ls.map(line).join('')}</g>${ids.map(stop).join('')}</svg>`;
+ $('#roadP').textContent=t('roadP')[SD?SD-1:0];if(roadSee&&!B.classList.contains('go'))roadSee.observe(B);else B.classList.add('go')}
+let rdz;addEventListener('resize',()=>{clearTimeout(rdz);rdz=setTimeout(()=>{if(D)road()},160)});
+
 window.ALBUM=d=>{if(ALL&&ALL.v==d.v)return;$('#wait')?.remove();const init=!ALL,old=ALL;ALL=d;D=cut(d);
  if(init){const h=d.docs.find(x=>'#'+x.id==location.hash);if(h&&!D.docs.includes(h)){SD=0;D=d;link()}let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(h||D.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
  else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(D.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=D.docs[0].id;doc()}}};
-function pull(){const s=document.createElement('script');s.src='data.js?v=3f22a56468';s.onload=()=>s.remove();s.onerror=()=>{s.remove();if(!ALL)setTimeout(pull,3000)};document.head.append(s)}
+function pull(){const s=document.createElement('script');s.src='data.js?v=eaddd4a6ec';s.onload=()=>s.remove();s.onerror=()=>{s.remove();if(!ALL)setTimeout(pull,3000)};document.head.append(s)}
 sideBar();pull();
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
  if(x=q('#lang button')){hush();L=x.dataset.l;store.set('album-l',L);if(!ALL)return sideBar();first=false;all();doc();return}
