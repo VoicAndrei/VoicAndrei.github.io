@@ -447,8 +447,7 @@ body.showing{overflow:hidden}
 /* the two youngest rows have many houses: one line on a large screen, otherwise two even lines */
 @media(min-width:1180px) and (max-width:1699px){.vrow[data-r="1"] .vhouses:has(>.house:nth-child(7)){max-width:1130px;margin:0 auto}}
 @media(min-width:1700px) and (max-width:1920px){.vrow[data-r="1"] .vhouses:has(>.house:nth-child(7)){column-gap:20px}.vrow[data-r="1"] .vhouses:has(>.house:nth-child(7))>.house{width:calc((100% - 141px)/8.46*max(1,var(--n)*.4834))}.vrow[data-r="1"] .vhouses:has(>.house:nth-child(7)) .walls{gap:8px 6px;padding-left:5px;padding-right:5px}.vrow[data-r="1"] .vhouses:has(>.house:nth-child(7)) .kid{width:calc((100% - (max(var(--n),2) - 1)*6px)/max(var(--n),2));max-width:94px}.vrow[data-r="1"] .vhouses:has(>.house:nth-child(7)) .folk button{padding:7px 3px}}
-@media(min-width:1180px) and (max-width:1799px){.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)){max-width:1380px;margin:0 auto}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)){column-gap:20px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5))>.house{width:calc((100% - 81px)/5.46*max(1,var(--n)*.4834))}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)) .walls{gap:8px 6px;padding-left:5px;padding-right:5px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)) .kid{width:calc((100% - (max(var(--n),2) - 1)*6px)/max(var(--n),2));max-width:94px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)) .folk button{padding:7px 3px}}
-@media(min-width:1800px) and (max-width:1920px){.vrow[data-r="2"] .vhouses:has(>.house:nth-child(9)){column-gap:20px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(9))>.house{width:calc((100% - 161px)/9.46*max(1,var(--n)*.4834))}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(9)) .walls{gap:8px 6px;padding-left:5px;padding-right:5px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(9)) .kid{width:calc((100% - (max(var(--n),2) - 1)*6px)/max(var(--n),2));max-width:94px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(9)) .folk button{padding:7px 3px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(9)) .kid{font-size:13px;padding-left:0;padding-right:0}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(9)) .roof{font-size:15.5px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(9)) .folk button{padding:7px 2px;font-size:14.5px}}
+@media(min-width:1180px) and (max-width:1920px){.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)){max-width:1380px;margin:0 auto}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)){column-gap:20px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5))>.house{width:calc((100% - 81px)/5.46*max(1,var(--n)*.4834))}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)) .walls{gap:8px 6px;padding-left:5px;padding-right:5px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)) .kid{width:calc((100% - (max(var(--n),2) - 1)*6px)/max(var(--n),2));max-width:94px}.vrow[data-r="2"] .vhouses:has(>.house:nth-child(5)) .folk button{padding:7px 3px}}
 @media(max-width:900px){.vhead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
  .vhouses{gap:44px 22px}.house{width:max(210px,calc(min(var(--n),3)*102px + 18px));max-width:100%}
@@ -496,7 +495,7 @@ body.showing{overflow:hidden}
 
 /* ---------- family photos ---------- */
 [hidden]{display:none!important}
-.sideBox .allv{padding:6px 11px;gap:8px}.goGrup{margin-top:14px}
+.sideBox .allv{padding:6px 11px;gap:8px}.goGrup{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}.big2{display:flex;flex-wrap:wrap;gap:4px 20px}
 .face{float:left;width:104px;height:104px;margin:5px 18px 8px 5px;border-radius:50%;background:#fbfcf1;box-shadow:0 0 0 3px #fbfcf1,0 0 0 4.5px var(--ink)}
 .mini{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin-right:9px}
 .kid .mini{display:block;width:66px;height:66px;max-width:100%;margin:0 auto 6px;flex:none}
@@ -515,7 +514,7 @@ body.showing{overflow:hidden}
 /* one more checkbox in the bar: the boxes stay on one line, the other buttons wrap if they must */
 @media(min-width:1181px){.sideBox{flex:none}.asWheel .bar0{left:28px;right:28px}.tools{justify-content:flex-end}}
 </style>
-<link rel="preload" as="script" href="data.js?v=0882cc8b96">
+<link rel="preload" as="script" href="data.js?v=719601e2bd">
 </head>
 <body>
 <header class="top woven" id="top"><div class="bar0"><div class="sideBox"><div class="seg" id="side" role="group"><button data-side="0"></button><button data-side="2"></button><button data-side="3"></button></div><label class="allv"><input type="checkbox" id="allv"><span id="allvT"></span></label><label class="allv" id="fotoL" hidden><input type="checkbox" id="foto"><span id="fotoT"></span></label></div><div class="tools"><button class="plainInk go" id="goStory"></button><button class="plainInk" id="goWork" aria-pressed="false"></button><div class="seg" id="view"><button data-v="tree"></button><button data-v="wheel"></button></div><button class="plainInk" id="full"></button><div class="seg" id="lang"><button data-l="ro">Română</button><button data-l="en">English</button></div></div></div>
@@ -945,8 +944,8 @@ Object.assign(T.ro,{fotoBox:'Cu fotografii',goFoto:'Fotografia de familie',grupT
 Object.assign(T.en,{fotoBox:'With photos',goFoto:'The family photo',grupT:'The family photo',grupP:y=>`${y?`Taken ${y}. `:''}From left to right:`,grupF:y=>y?'The names and the year come from the family.':'The names come from the family.',boy:'Aurel, as a boy'});
 const PH=()=>ALL?.photos,face=id=>FOTO&&PH()?.faces[id]||'';
 const facePic=id=>face(id)?`<img class="face" src="img/${face(id)}" alt="">`:'',faceMini=id=>face(id)?`<img class="mini" src="img/${face(id)}" alt="">`:'';
-const inGroup=id=>FOTO&&PH()?.group.who.some(w=>w.id==id),groupBtn=id=>inGroup(id)?`<p><button class="link" data-grup>${t('goFoto')}</button></p>`:'';
-const grupOpen=()=>FOTO&&PH()&&SD!=3?`<button class="plainInk goGrup" data-grup>${t('goFoto')}</button>`:'';
+const inGroup=id=>FOTO&&PH()?.group.who.some(w=>w.id==id),placeOf=id=>FOTO&&PH()?.places.filter(x=>x.who.includes(id))||[],groupBtn=id=>{const a=(inGroup(id)?[`<button class="link" data-grup>${t('goFoto')}</button>`]:[]).concat(placeOf(id).map(x=>`<button class="link" data-loc="${x.id}">${esc(x.name[L])}</button>`));return a.length?`<p class="big2">${a.join('')}</p>`:''};
+const grupOpen=()=>FOTO&&PH()&&SD!=3?`<div class="goGrup"><button class="plainInk" data-grup>${t('goFoto')}</button>${PH().places.map(x=>`<button class="plainInk" data-loc="${x.id}">${esc(x.name[L])}</button>`).join('')}</div>`:'';
 const faceAt=(id,x,y,r)=>face(id)?`<g class="ph"><circle cx="${x}" cy="${y}" r="${r+2.5}" fill="#fbfcf1"/><image href="img/${face(id)}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}"/></g>`:'';
 /* the middle of the tree and of the wheel: the face, with the name on a band below it */
 function coin(id,nm,cy,r){const d=r*.6,h=Math.sqrt(r*r-d*d).toFixed(1);return`<image href="img/${face(id)}" x="${-r}" y="${cy-r}" width="${2*r}" height="${2*r}"/><path d="M${-h} ${cy+d}A${r} ${r} 0 0 0 ${h} ${cy+d}Z" fill="#25303b"/><text text-anchor="middle" x="0" y="${(cy+r*.845).toFixed(1)}" font-size="${(r*.28).toFixed(1)}" style="fill:#eff1df;font-family:var(--head)">${esc(nm)}</text>`}
@@ -957,14 +956,16 @@ function fotoBar(){const on=!!PH();$('#fotoL').hidden=!on;$('#fotoT').textConten
 function setFoto(v){FOTO=v;store.set('album-p',v?'1':'');link();fotoBar();if(!ALL)return;first=false;wheel();tree();twins();family();sheet();if(KIN)village()}
 function grup(){const G=PH()?.group,B=$('#grup');if(!G)return;const y=G.year?.[L];
  B.innerHTML=`<button class="x" data-shut aria-label="${t('close')}">×</button><h2 id="grupT">${t('grupT')}</h2><figure style="--ar:${(G.w/G.h).toFixed(4)}"><img src="img/${G.img}" width="${G.w}" height="${G.h}" alt="${esc(G.who.map(w=>kinP(w.id).name).join(', '))}"><figcaption><p>${esc(t('grupP')(y))}</p><ol>${G.who.map(w=>`<li style="--x:${w.x}%">${esc(w.id=='aurel'?t('boy'):kinP(w.id).short||kinP(w.id).name)}</li>`).join('')}</ol><p class="src">${t('grupF')(y)}</p></figcaption></figure>`;B.showModal()}
+function place(id){const x=PH()?.places.find(p=>p.id==id),B=$('#grup');if(!x)return;
+ B.innerHTML=`<button class="x" data-shut aria-label="${t('close')}">×</button><h2 id="grupT">${esc(x.name[L])}</h2><figure style="--ar:${(x.w/x.h).toFixed(4)}"><img src="img/${x.img}" width="${x.w}" height="${x.h}" alt="${esc(x[L])}"><figcaption><p>${esc(x[L])}</p></figcaption></figure>`;B.showModal()}
 document.addEventListener('change',e=>{if(e.target.id=='foto')setFoto(e.target.checked)});
-document.addEventListener('click',e=>{if(e.target.closest('[data-grup]'))grup();else if(e.target.id=='grup'||e.target.closest('[data-shut]'))$('#grup').close()});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-loc]');if(o)place(o.dataset.loc);else if(e.target.closest('[data-grup]'))grup();else if(e.target.id=='grup'||e.target.closest('[data-shut]'))$('#grup').close()});
 $('#grup').addEventListener('keydown',e=>e.stopPropagation());
 
 window.ALBUM=d=>{if(ALL&&ALL.v==d.v)return;$('#wait')?.remove();const init=!ALL,old=ALL;ALL=d;D=cut(d);
  if(init){const h=d.docs.find(x=>'#'+x.id==location.hash);if(h&&!D.docs.includes(h)){SD=0;D=d;link()}let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(h||D.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
  else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(D.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=D.docs[0].id;doc()}}};
-function pull(){const s=document.createElement('script');s.src='data.js?v=0882cc8b96';s.onload=()=>s.remove();s.onerror=()=>{s.remove();if(!ALL)setTimeout(pull,3000)};document.head.append(s)}
+function pull(){const s=document.createElement('script');s.src='data.js?v=719601e2bd';s.onload=()=>s.remove();s.onerror=()=>{s.remove();if(!ALL)setTimeout(pull,3000)};document.head.append(s)}
 sideBar();pull();
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
  if(x=q('#lang button')){hush();L=x.dataset.l;store.set('album-l',L);if(!ALL)return sideBar();first=false;all();doc();return}
