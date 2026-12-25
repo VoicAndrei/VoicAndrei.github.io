@@ -31,10 +31,12 @@ a{color:inherit}
 /* top */
 .top{position:relative}
 .top .wrap{display:grid;grid-template-columns:minmax(320px,5fr) 8fr;gap:clamp(16px,3vw,48px);align-items:center;min-height:min(100vh,980px);padding-top:28px;padding-bottom:28px}
-.tools{position:absolute;right:clamp(18px,4vw,64px);top:20px;z-index:4;display:flex;gap:10px;flex-wrap:wrap}
-.tools .seg,.plainInk{background:var(--sheet)}
+.bar0{position:absolute;left:clamp(18px,4vw,64px);right:clamp(18px,4vw,64px);top:20px;z-index:4;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;pointer-events:none}.bar0>*{pointer-events:auto}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+#side button{font-weight:600}#side [aria-pressed=true]{background:#1f5a3c;color:#fff}
+.bar0 .seg,.plainInk{background:var(--sheet)}
 .plainInk{border:1.5px solid var(--ink);border-radius:3px;padding:7px 14px;min-height:40px}
-.plainInk:hover,.tools .seg button:not([aria-pressed=true]):hover{background:#fff}
+.plainInk:hover,.bar0 .seg button:not([aria-pressed=true]):hover{background:#fff}
 .asTree #rose,.asWheel #treeBox{display:none!important}
 .asWheel.picked .key0{display:none}
 .asWheel:not(.picked) .sheet{min-height:0}
@@ -59,8 +61,9 @@ a{color:inherit}
 .top:fullscreen{overflow:auto;background-color:var(--paper)}
 .top:fullscreen #asList{display:none}
 @media(min-width:1181px){
- .asTree .hero{display:block;max-width:none;position:relative;padding:18px 28px 10px;min-height:0}
- .asTree h1{display:flex;gap:.55em;font-size:clamp(26px,2.5vw,46px);height:52px;align-items:center}
+ .asTree .hero{display:block;max-width:none;position:relative;padding:70px 28px 10px;min-height:0}
+ .asTree .bar0{left:28px;right:28px}
+ .asTree h1{display:flex;gap:.55em;font-size:clamp(26px,2.5vw,46px);position:absolute;z-index:1;top:76px;left:32px;margin:0}
  .asTree #tree{width:100%;height:calc(100vh - 92px);min-height:640px}
  .asTree .key0,.asTree .sheet{position:absolute;z-index:2;bottom:10px;width:min(23vw,430px);margin:0;min-height:0;font-size:clamp(14.5px,1.08vw,21px);line-height:1.4}
  .asTree .key0{left:32px}.asTree .sheet{right:32px;width:min(29vw,570px);max-height:33vh;overflow:auto}
@@ -75,8 +78,9 @@ a{color:inherit}
  .asTree .hero{grid-template-columns:minmax(0,1fr)!important;min-height:0}
  .asTree .fig{order:-1}
  .asTree #treeBox{overflow-x:auto;margin:0 calc(-1*clamp(18px,4vw,64px))}
- .asTree #tree{width:max(100%,1120px);height:auto}
- .top .hero{padding-top:84px}
+ .asTree #tree{width:max(100%,var(--tw,1120px));height:auto}
+ .bar0{position:static;flex-wrap:wrap;padding:16px clamp(18px,4vw,64px) 0}
+ .top .hero{padding-top:14px}
 }
 .seg [aria-pressed=true]{background:var(--ink);color:var(--sheet)}
 h1{font-size:clamp(40px,5.1vw,76px);letter-spacing:-.01em;line-height:1.02}
@@ -193,7 +197,7 @@ h1 button:hover,h1 button.on{color:var(--violet)}
 @media(max-width:900px){
  body{font-size:17px}
  .top .wrap,.view,.about,.names .wrap,.where .wrap,.rest .wrap{grid-template-columns:minmax(0,1fr)}
- .top .wrap{padding-top:84px;min-height:0}
+ .top .wrap{padding-top:14px;min-height:0}
  .tools{left:18px;right:18px;top:16px}.tools button{font-size:16px;padding-left:10px;padding-right:10px}
  .top .hero{padding-top:124px!important}#full{display:none}
  #rose text{font-weight:700}
@@ -384,14 +388,15 @@ body.showing{overflow:hidden}
  .loom svg{min-width:0}
  .when .box svg{min-width:640px}
 }
-@media print{.hunt,.loom input,.tools{display:none}}
+@media print{.hunt,.loom input,.bar0{display:none}}
 
 @media(min-width:1181px){.asTree h1{font-size:clamp(23px,2.05vw,46px)!important;gap:.45em}}
-@media(min-width:1181px) and (max-width:1500px){.tools{gap:7px;right:24px}.tools button{font-size:15.5px!important;padding-left:11px!important;padding-right:11px!important}}
+@media(min-width:1181px) and (max-width:1500px){.tools{gap:7px}#side button,.tools button{font-size:15.5px!important;padding-left:11px!important;padding-right:11px!important}}
+@media(max-width:480px){#side{width:100%}#side button{flex:auto;padding-left:6px;padding-right:6px;font-size:15.5px;text-align:center;white-space:nowrap}}
 </style>
 </head>
 <body>
-<header class="top woven" id="top"><div class="tools"><button class="plainInk go" id="goStory"></button><button class="plainInk" id="goWork" aria-pressed="false"></button><div class="seg" id="view"><button data-v="tree"></button><button data-v="wheel"></button></div><button class="plainInk" id="full"></button><div class="seg" id="lang"><button data-l="ro">Română</button><button data-l="en">English</button></div></div>
+<header class="top woven" id="top"><div class="bar0"><div class="seg" id="side" role="group"><button data-side="0"></button><button data-side="2"></button><button data-side="3"></button></div><div class="tools"><button class="plainInk go" id="goStory"></button><button class="plainInk" id="goWork" aria-pressed="false"></button><div class="seg" id="view"><button data-v="tree"></button><button data-v="wheel"></button></div><button class="plainInk" id="full"></button><div class="seg" id="lang"><button data-l="ro">Română</button><button data-l="en">English</button></div></div></div>
 <div class="wrap hero"><div class="txt"><h1 id="h1"></h1><div class="key0" id="key"></div><div class="sheet" id="sheet" aria-live="polite"></div></div><div class="fig"><div id="treeBox"><svg id="tree"></svg></div><svg id="rose" viewBox="-535 -535 1070 1070"></svg></div></div>
 <div class="wrap" style="display:block;min-height:0;padding-top:0"><div class="under" id="under"></div><details class="asList" id="asList"><summary></summary><div class="fam" id="fam"></div></details></div></header>
 <main>
@@ -417,7 +422,7 @@ const T={ro:{
  o:'Original',w:'Ce scrie',t:'Traducere',tr:'Pe înțeles',big:'Mărește',small:'Micșorează',say:'Citește cu voce tare',stop:'Oprește',full:'Pagina întreagă',page:'Pagina',
  hu:'scris în maghiară',rom:'scris în română',ev:{proven:'Legătura cu familia: probată de act și de ce știe familia.',probable:'Legătura cu familia: probabilă, nu dovedită.',open:'Legătura cu familia: încă necunoscută.',other:'Nu e din familie: e alt om, cu același nume.'},
  how:'De ce credem asta.',beware:'De ținut minte.',unsure:'citire nesigură',sad:'Detaliu dureros: apasă ca să îl vezi',nou:'Nou',wait:'sosit, încă necitit',
- signs:'Unii au semnat, alții au pus o cruce',signs1:'În 1895, actul de căsătorie poartă numele lui Gligor și al Glicheriei, scrise la sfârșit. Tot așa au semnat și Mihalache, în 1911 și în 1915, Nistor, în 1910, în 1912 și în 1915, și Alexandru Chiricioiu, în 1914.',signs2:'Patru nașteri din Tău au fost anunțate la Roșia de oameni care, spune actul, nu știau să scrie. De la fiecare a rămas un semn. Unul e al lui Gligor, în 1897, la doi ani după nuntă.',signs3:'Actele din Roșia sunt al doilea exemplar al registrului, deci e posibil ca semnele de pe ele să fi fost copiate.',
+ signs:'Unii au semnat, alții au pus o cruce',signs1:'În 1895, actul de căsătorie poartă numele lui Gligor și al Glicheriei, scrise la sfârșit. Tot așa au semnat și Mihalache, în 1911 și în 1915, Nistor, în 1910, în 1912 și în 1915, și Alexandru Chiricioiu, în 1914.',signs2:'Cinci nașteri din familii de la Tău au fost anunțate la Roșia de oameni care, spune actul, nu știau să scrie. De la fiecare a rămas un semn. Unul e al lui Gligor, în 1897, la doi ani după nuntă.',signs3:'Actele din Roșia sunt al doilea exemplar al registrului, deci e posibil ca semnele de pe ele să fi fost copiate.',
  map:'De unde vin',look:'Pe cine mai căutăm',not:'Același nume, alți oameni',see:'Vezi actul',upd:'Ultima schimbare a paginii: ',grow:'Pagina se reîmprospătează singură când apare un act nou.',
  pl:[['Secășel, Tău și Roșia de Secaș','Familiile Voic, Țarean, Muntean, Burnete, Deac și Sas. Satele sunt lângă Blaj.'],['Lipia, Buzău','Familiile Stoicescu, Pâslaru și Chiricioiu.'],['Prelipca și Dumbrăveni, Suceava','Familiile Sîrghe și Drăgoi.'],['Boghiș, Sălaj','Familia Pop.'],['Chișinău','Gheorghe și Berta erau aici prin 1944, apoi au plecat refugiați.']],mapAlt:'Harta României cu locurile familiei'},
 en:{
@@ -428,16 +433,26 @@ en:{
  o:'Original',w:'What it says',t:'Translation',tr:'Translation',big:'Enlarge',small:'Shrink',say:'Read aloud',stop:'Stop',full:'Full page',page:'Page',
  hu:'written in Hungarian',rom:'written in Romanian',ev:{proven:'Link to the family: supported by the record and by what the family knows.',probable:'Link to the family: probable, not proven.',open:'Link to the family: not known yet.',other:'Not a relative: another person with the same name.'},
  how:'Why we think so.',beware:'Keep in mind.',unsure:'uncertain reading',sad:'Sad detail: press to show it',nou:'New',wait:'arrived, not read yet',
- signs:'Some signed, others drew a cross',signs1:'The 1895 marriage act carries the names of Gligor and Glicheria, written at the end. Mihalache signed too, in 1911 and 1915, and so did Nistor in 1910, 1912 and 1915, and Alexandru Chiricioiu in 1914.',signs2:'Four births in Tău were reported in Roșia by people who, the record says, could not write. Each left a mark. One is Gligor\'s, in 1897, two years after the wedding.',signs3:'The Roșia acts are the second copy of the register, so the marks on them may have been copied.',
+ signs:'Some signed, others drew a cross',signs1:'The 1895 marriage act carries the names of Gligor and Glicheria, written at the end. Mihalache signed too, in 1911 and 1915, and so did Nistor in 1910, 1912 and 1915, and Alexandru Chiricioiu in 1914.',signs2:'Five births in families from Tău were reported in Roșia by people who, the record says, could not write. Each left a mark. One is Gligor\'s, in 1897, two years after the wedding.',signs3:'The Roșia acts are the second copy of the register, so the marks on them may have been copied.',
  map:'Where they come from',look:'Who we are still looking for',not:'Same name, different people',see:'See the record',upd:'Page last changed: ',grow:'The page refreshes itself when a new record appears.',
  pl:[['Secășel, Tău and Roșia de Secaș','The Voic, Țarean, Muntean, Burnete, Deac and Sas families. The villages are near Blaj.'],['Lipia, Buzău','The Stoicescu, Pâslaru and Chiricioiu families.'],['Prelipca and Dumbrăveni, Suceava','The Sîrghe and Drăgoi families.'],['Boghiș, Sălaj','The Pop family.'],['Chișinău','Gheorghe and Berta were here around 1944, then left as refugees.']],mapAlt:'Map of Romania with the family places'}};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let D=null,L=store.get('album-l')||'ro',sel=null,cur=null,mode='o',big=false,first=true,shown=new Set(),fresh=new Set(),view=store.get('album-v')||'tree',sprout=new Set();
-const t=k=>T[L][k],yrs=y=>L=='ro'?y:y.replace('n. cam','b. about').replace('n.','b.').replace('căs.','m.').replace('cam ','about ');
+let D=null,ALL=null,SD={aurel:2,anca:3}[new URLSearchParams(location.search).get('side')]||0,L=store.get('album-l')||'ro',sel=null,cur=null,mode='o',big=false,first=true,shown=new Set(),fresh=new Set(),view=store.get('album-v')||'tree',sprout=new Set();
+const t=k=>TS[SD]?.[L][k]??T[L][k],yrs=y=>L=='ro'?y:y.replace('n. cam','b. about').replace('n.','b.').replace('căs.','m.').replace('cam ','about ');
 const P=id=>D.people.find(p=>p.id==id),docsOf=id=>D.docs.filter(d=>d.people.includes(id));
 const date=d=>new Date(d+'T12:00').toLocaleDateString(L=='ro'?'ro-RO':'en-GB',{day:'numeric',month:'long',year:'numeric'});
 
+/* ---------- one side of the family: 2 = Aurel, 3 = Anca, 0 = everyone. Everything below draws from D, a cut of ALL ---------- */
+const TS={2:{ro:{intro:'Două familii și actele lor vechi. Andrei e în mijloc, iar fiecare inel e o generație mai în urmă.',signs1:'În 1895, actul de căsătorie poartă numele lui Gligor și al Glicheriei, scrise la sfârșit.',wed:'Patru nunți, niciuna în post',chgP:'Trei oameni a căror ocupație se schimbă de la un act la altul.',villT:'Bărbați și femei',villP:'La Tău și Roșia, după 1895, femeile sunt trecute casnice; bărbații, cei mai mulți, agricultori.'},
+ en:{intro:'Two families and their old records. Andrei is in the middle, and each ring is one generation further back.',signs1:'The 1895 marriage act carries the names of Gligor and Glicheria, written at the end.',wed:'Four weddings, none during a fast',chgP:'Three people whose occupation changes from one record to the next.',villT:'Men and women',villP:'In Tău and Roșia, after 1895, the women are entered as housewives and most of the men as farmers.'}},
+3:{ro:{intro:'Două familii și actele lor vechi. Andrei e în mijloc, iar fiecare inel e o generație mai în urmă.',signs:'Unii au semnat, alții au pus degetul',signs1:'Mihalache a semnat în 1911 și în 1915, Nistor, în 1910, în 1912 și în 1915, iar Alexandru Chiricioiu, în 1914.',signs2:'În actele din 1889 și 1890, toți cei care trebuiau să semneze au pus degetul. Numele lor le-a scris funcționarul.',signs3:'',wed:'Trei nunți, niciuna în post',chgP:'Un om a cărui ocupație se schimbă de la un act la altul.',villT:'Două locuri, două feluri de a scrie',villP:'La Prelipca, și bărbații, și femeile sunt trecuți agricultori. La Lipia, funcționarul scrie mai ales „muncitor”, fără să spună la ce.'},
+ en:{intro:'Two families and their old records. Andrei is in the middle, and each ring is one generation further back.',signs:'Some signed, others used a finger',signs1:'Mihalache signed in 1911 and 1915, Nistor in 1910, 1912 and 1915, and Alexandru Chiricioiu in 1914.',signs2:'In the records from 1889 and 1890, everyone who had to sign used a finger. The clerk wrote their names.',signs3:'',wed:'Three weddings, none during a fast',chgP:'One person whose occupation changes from one record to the next.',villT:'Two places, two ways of writing it',villP:'In Prelipca both men and women are entered as farmers. In Lipia the clerk mostly writes "labourer", without saying at what.'}}};
+const sideOf=s=>{while(s>3)s>>=1;return s==1?0:s},ofSide=s=>!SD||!s||s==SD;
+function cut(A){if(!SD)return A;const F=A.features,ok=id=>ofSide(F?.sides?.[id]),X={...A,people:A.people.filter(p=>ofSide(sideOf(p.slot))),docs:A.docs.filter(d=>ok(d.id)),signatures:A.signatures.filter(x=>ok(x.doc)),looking:A.looking.filter(x=>ofSide(x.side)),notours:A.notours.filter(x=>ofSide(x.side))};
+ if(F){const{first:f,...txt}=F.bySide[SD],who=F.work.who.filter(w=>ofSide(w.pl=='T'?2:3));X.features={...F,...txt,lives:F.lives.filter(l=>ofSide(/^(Voic|Muntean)$/.test(l.fam)?2:3)),scenes:[f,...F.scenes.slice(1)],work:{...F.work,who,n:who.filter(w=>w.at[0].d).length}}}return X}
+function sideBar(){$('#side').setAttribute('aria-label',t('sideL'));document.querySelectorAll('[data-side]').forEach((b,i)=>{b.textContent=t('sides')[i];b.setAttribute('aria-pressed',+b.dataset.side==SD)})}
+function setSide(v){hush();SD=v;D=cut(ALL);sel=null;same=null;wk=null;first=false;const was=cur;if(!D.docs.some(d=>d.id==cur))cur=D.docs[0].id;try{history.replaceState(null,'',location.pathname+['','','?side=aurel','?side=anca'][v]+location.hash)}catch(e){}all();if(cur!=was)doc()}
 /* ---------- wheel ---------- */
 let R=[0,66,128,202,288,392,520];const rad=a=>a*Math.PI/180,pt=(r,a)=>[(r*Math.sin(rad(a))).toFixed(2),(-r*Math.cos(rad(a))).toFixed(2)];
 function sector(r0,r1,a0,a1){const l=a1-a0>180?1:0,[a,b]=pt(r1,a0),[c,d]=pt(r1,a1),[e,f]=pt(r0,a1),[g,h]=pt(r0,a0);return`M${a} ${b}A${r1} ${r1} 0 ${l} 1 ${c} ${d}L${e} ${f}A${r0} ${r0} 0 ${l} 0 ${g} ${h}Z`}
@@ -447,8 +462,8 @@ function wheel(){
  const top=Math.max(5,...D.people.map(p=>Math.floor(Math.log2(p.slot)))),deep=top>5,E=deep?580:520;R=deep?[0,62,114,178,254,352,466,580]:[0,66,128,202,288,392,520];$('#rose').setAttribute('viewBox',`${-E-20} ${-E-20} ${2*E+40} ${2*E+40}`);
  let o=`<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#eff1df"/><rect width="3.2" height="9" fill="#c0d2a5"/></pattern></defs>`;
  o+='<g fill="none" stroke="#8aa06b" stroke-width=".8" opacity=".85">';for(let k=0;k<6;k++)o+=`<path d="${curl(E+6,7,24,k*Math.PI/3)}"/>`;o+='</g>';
- for(let g=Math.min(top,6);g>=1;g--){const n=2**g,w=360/n;o+=`<g class="ring" style="animation-delay:${first?(g*.13).toFixed(2):0}s${first?'':';animation:none'}">`;
-  for(let i=0;i<n;i++){const slot=n+i,a0=180+i*w,a1=a0+w,p=D.people.find(q=>q.slot==slot);
+ for(let g=Math.min(top,6);g>=1;g--){const n=2**(SD?g-1:g),w=360/n;o+=`<g class="ring" style="animation-delay:${first?(g*.13).toFixed(2):0}s${first?'':';animation:none'}">`;
+  for(let i=0;i<n;i++){const slot=(SD?SD*n:n)+i,a0=180+i*w,a1=a0+Math.min(w,359.98),p=D.people.find(q=>q.slot==slot);
    if(!p){if(g==5||g==6&&D.people.some(q=>q.slot==slot>>1))o+=`<path class="blank" d="${sector(R[g]+3,R[g+1]-5,a0+.5,a1-.5)}"/>`;continue}
    const m=((a0+a1)/2)%360,has=docsOf(p.id).length,y=yrs(p.years);
    o+=`<g class="s ${p.status}" data-p="${p.id}" data-s="${slot}" role="button" tabindex="0" aria-label="${esc(p.name+(y?', '+y:''))}"><path class="f" d="${sector(R[g],R[g+1],a0,a1)}"/>`;
@@ -489,7 +504,7 @@ function tree(){
   const bw=g>=4?100:Math.max(...L.map(x=>x[0].length*x[1]*.6))+30,bh=L.reduce((a,x)=>a+x[1]*1.17,0)+13,c=Math.min(22,bh/2.4),a=-bw/2,b=-bh/2,m=p.slot%2;
   const d=m?`M${a} ${b}H${-a-c}Q${-a} ${b} ${-a} ${b+c}V${-b}H${a+c}Q${a} ${-b} ${a} ${-b-c}Z`:`M${-a} ${b}H${a+c}Q${a} ${b} ${a} ${b+c}V${-b}H${-a-c}Q${-a} ${-b} ${-a} ${-b-c}Z`;
   let t=b+5;o+=`<g transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})"><g class="s leaf ${p.status}${sprout.has(p.id)?' sprout':''}"${anim} data-p="${p.id}" data-s="${p.slot}" role="button" tabindex="0" aria-label="${esc(p.name+(y?', '+y:''))}"><path class="f" d="${d}"${p.status=='likely'?' style="fill:url(#hatchT)"':''}/>`+L.map(x=>{t+=x[1]*1.17;return`<text class="${x[2]}" font-size="${x[1]}" y="${(t-x[1]*.2).toFixed(1)}">${esc(x[0])}</text>`}).join('')+(has?`<circle cx="${m?a+3:-a-3}" cy="${b+3}" r="6" fill="#b52d50" stroke="#fbfcf1" stroke-width="1.8"/>`:'')+jobMark(p,m,a,b)+'</g></g>'});
- const ys=Object.values(pos).map(p=>p.y),y0=Math.min(...ys)-42;const T=$('#tree');T.setAttribute('viewBox',`0 ${y0.toFixed(0)} ${W} ${(1154-y0).toFixed(0)}`);T.innerHTML=o;T.classList.toggle('grow',first);mark()}
+ const ys=Object.values(pos).map(p=>p.y),y0=Math.min(...ys)-42;const T=$('#tree');T.setAttribute('viewBox',`0 ${y0.toFixed(0)} ${W} ${(1154-y0).toFixed(0)}`);T.style.setProperty('--tw',Math.round(W*.5)+'px');T.innerHTML=o;T.classList.toggle('grow',first);mark()}
 function setView(v){view=v;store.set('album-v',v);const h=$('#top');h.classList.toggle('asTree',v=='tree');h.classList.toggle('asWheel',v!='tree');document.querySelectorAll('[data-v]').forEach(b=>{b.textContent=t(b.dataset.v=='tree'?'vt':'vw');b.setAttribute('aria-pressed',b.dataset.v==v)});$('#full').textContent=t(document.fullscreenElement?'fsx':'fs');sheet();const x=$('#treeBox');if(x.scrollWidth>x.clientWidth)x.scrollLeft=(x.scrollWidth-x.clientWidth)/2}
 function mark(h){const s=h||(sel&&P(sel)&&P(sel).slot);const on=new Set();for(let k=s;k>=1;k>>=1)on.add(k);['#rose','#tree'].forEach(q=>$(q).classList.toggle('dim',!!s&&s>1));document.querySelectorAll('.st').forEach(e=>{const k=+e.dataset.k;let c=on.has(k);e.classList.toggle('line',c&&s>1)});
  document.querySelectorAll('.s').forEach(e=>{e.classList.toggle('line',on.has(+e.dataset.s)&&s>1);e.classList.toggle('sel',e.dataset.p==sel)})}
@@ -499,7 +514,7 @@ function sheet(){const p=sel&&P(sel),sw=(st,c)=>`<svg width="34" height="22"><re
  const ds=docsOf(p.id);
  $('#sheet').innerHTML=`<h3>${esc(p.name)}</h3><p class="why">${[yrs(p.years),t(p.status)].filter(Boolean).map(esc).join('. ')}.</p><p>${esc(p[L])}</p>${jobLine(p.id)}${ds.length?`<p class="ap">${t('acts')}:</p><ul class="acts">${ds.map(d=>`<li><button data-d="${d.id}"><img src="img/${d.pages[0].thumb}" alt=""><span>${esc(d.title[L])}, ${d.date.slice(0,4)}</span></button></li>`).join('')}</ul>`:''}${view=='tree'?`<button class="x" data-back aria-label="${t('close')}">×</button>`:`<p style="margin-top:18px"><button class="link" data-back>${t('back')}</button></p>`}`}
 function pick(id,go){sel=id;sheet();mark();if(go&&innerWidth<1181)$('#sheet').scrollIntoView({block:'center'})}
-function family(){$('#asList summary').textContent=t('list');const F=[['Voic',4,[8,9,16,17,18,19]],['Muntean',5,[10,11,20,21,22,23,40,41,42,43,44,45,46,47]],['Stoicescu',6,[12,13,24,25,26,27,48,49,50,51,52,53,104,105,106]],['Sîrghe',7,[14,15,28,29,30,31,56,57,112,113,114,115,58,59]]];
+function family(){$('#asList summary').textContent=t('list');const F=[['Voic',4,[8,9,16,17,18,19]],['Muntean',5,[10,11,20,21,22,23,40,41,42,43,44,45,46,47]],['Stoicescu',6,[12,13,24,25,26,27,48,49,50,51,52,53,104,105,106]],['Sîrghe',7,[14,15,28,29,30,31,56,57,112,113,114,115,58,59]]].filter(f=>D.people.some(p=>p.slot==f[1]));
  $('#h1').innerHTML=F.map(f=>`<button data-p="${D.people.find(p=>p.slot==f[1]).id}">${f[0]}</button>`).join('');
  $('#fam').innerHTML=F.map(f=>`<div><h3>${f[0]}</h3><ul>${[f[1],...f[2]].map(s=>D.people.find(p=>p.slot==s)).filter(Boolean).map(p=>`<li style="padding-left:${(Math.floor(Math.log2(p.slot))-2)*16}px"><button data-p="${p.id}">${esc(p.name)} <small>${esc(yrs(p.years))}</small></button></li>`).join('')}</ul></div>`).join('')}
 
@@ -522,24 +537,25 @@ function lay(play){const d=D.docs.find(x=>x.id==cur),w=$('.scroll');if(!w)return
 function line(k,from){document.querySelectorAll('.ln.on,.lines .on').forEach(e=>e.classList.remove('on'));if(!k)return;const a=$(`.ln[data-k="${k}"]`),b=$(`.lines [data-k="${k}"]`);if(!a||!b)return;a.classList.add('on');b.classList.add('on');
  const ol=$('.lines');if(from!='list'&&ol.scrollHeight>ol.clientHeight+4)ol.scrollTop=b.offsetTop-ol.clientHeight*.4;
  if(from=='list'){const r=a.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-20)a.scrollIntoView({block:'center',inline:'nearest'})}}
-function open(id,go){hush();cur=id;big=false;fresh.delete(id);store.set('album-seen',JSON.stringify(D.docs.map(d=>d.id).filter(x=>!fresh.has(x))));film();doc();if(go)$('#doc').scrollIntoView();$(`#film [data-d="${id}"]`)?.scrollIntoView({block:'nearest',inline:'center'})}
+function open(id,go){hush();cur=id;big=false;fresh.delete(id);store.set('album-seen',JSON.stringify(ALL.docs.map(d=>d.id).filter(x=>!fresh.has(x))));film();doc();if(go)$('#doc').scrollIntoView();$(`#film [data-d="${id}"]`)?.scrollIntoView({block:'nearest',inline:'center'})}
 function hush(){if(window.speechSynthesis)speechSynthesis.cancel();const b=$('#say');if(b)b.textContent=t('say')}
 function say(){if(!window.speechSynthesis)return;if(speechSynthesis.speaking){hush();return}const d=D.docs.find(x=>x.id==cur),v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(L));const u=new SpeechSynthesisUtterance(d.title[L]+'. '+d.story[L]+' '+(d.proof?d.proof[L]:''));u.lang=L=='ro'?'ro-RO':'en-GB';if(v)u.voice=v;u.rate=.92;u.onend=hush;speechSynthesis.speak(u);$('#say').textContent=t('stop')}
 
 /* ---------- the rest ---------- */
+const ptOf=i=>ofSide(i?3:2);
 function rest(){document.documentElement.lang=L;document.title=t('title');document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
- const s=k=>D.signatures.filter(x=>x.kind==k).map(x=>`<button data-d="${x.doc}"><img src="img/${x.src}" alt="">${esc(x[L])}</button>`).join('');$('#sg').innerHTML=s('sign')+`<div class="xs">${s('cross')}</div>`;
- $('#places').innerHTML=t('pl').map(p=>`<dt>${p[0]}</dt><dd>${p[1]}</dd>`).join('');
+ const s=k=>D.signatures.filter(x=>x.kind==k).map(x=>`<button data-d="${x.doc}"><img src="img/${x.src}" alt="">${esc(x[L])}</button>`).join('');$('#sg').innerHTML=s('sign')+(s('cross')?`<div class="xs">${s('cross')}</div>`:'');
+ $('#places').innerHTML=t('pl').filter((p,i)=>ptOf(i)).map(p=>`<dt>${p[0]}</dt><dd>${p[1]}</dd>`).join('');
  const off=[[14,34,'start'],[14,30,'start'],[-16,-16,'end'],[14,-12,'start'],[0,34,'middle']];
  $('#map').setAttribute('aria-label',t('mapAlt'));
- $('#map').innerHTML=`<path d="${MAP.Moldova}" fill="none" stroke="#a9b68d" stroke-width="1.5"/><path d="${MAP.Romania}" fill="#d3dcb8" stroke="#7f9263" stroke-width="2"/><path d="M${MAP.pts[4].x} ${MAP.pts[4].y}Q${MAP.pts[4].x-70} ${MAP.pts[4].y-90} ${MAP.pts[2].x} ${MAP.pts[2].y}" fill="none" stroke="#b52d50" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>`+MAP.pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="7" fill="#b52d50"/><circle cx="${p.x}" cy="${p.y}" r="13" fill="none" stroke="#b52d50" stroke-width="1.5"/><text x="${p.x+off[i][0]}" y="${p.y+off[i][1]}" text-anchor="${off[i][2]}" font-size="18" font-weight="600" fill="#25303b" stroke="#eff1df" stroke-width="4" paint-order="stroke">${p[L]}</text>`).join('');
+ $('#map').innerHTML=`<path d="${MAP.Moldova}" fill="none" stroke="#a9b68d" stroke-width="1.5"/><path d="${MAP.Romania}" fill="#d3dcb8" stroke="#7f9263" stroke-width="2"/>${ptOf(4)?`<path d="M${MAP.pts[4].x} ${MAP.pts[4].y}Q${MAP.pts[4].x-70} ${MAP.pts[4].y-90} ${MAP.pts[2].x} ${MAP.pts[2].y}" fill="none" stroke="#b52d50" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>`:""}`+MAP.pts.map((p,i)=>!ptOf(i)?"":`<circle cx="${p.x}" cy="${p.y}" r="7" fill="#b52d50"/><circle cx="${p.x}" cy="${p.y}" r="13" fill="none" stroke="#b52d50" stroke-width="1.5"/><text x="${p.x+off[i][0]}" y="${p.y+off[i][1]}" text-anchor="${off[i][2]}" font-size="18" font-weight="600" fill="#25303b" stroke="#eff1df" stroke-width="4" paint-order="stroke">${p[L]}</text>`).join('');
  $('#look').innerHTML=D.looking.map(x=>`<li>${esc(x[L])}</li>`).join('');$('#not').innerHTML=D.notours.map(x=>`<li>${esc(x[L])} ${x.doc?`<a href="#doc" data-d="${x.doc}">${t('see')}</a>`:(x.file?`<a target="_blank" href="${encodeURI(x.file)}">${t('see')}</a>`:'')}</li>`).join('');
- $('#end').textContent=t('upd')+new Date(D.updated).toLocaleString(L=='ro'?'ro-RO':'en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. '+t('grow')}
-function all(){wheel();tree();setView(view);family();film();rest();extras()}
+ $('#end').textContent=t('upd')+new Date(D.updated).toLocaleString(L=='ro'?'ro-RO':'en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'. '+t('grow')+' '+(L=='ro'?'Imaginile actelor sunt din registrele păstrate la Arhivele Naționale ale României.':'The images of the records come from registers kept by the National Archives of Romania.')}
+function all(){sideBar();wheel();tree();setView(view);family();film();rest();extras()}
 
 /* ====================  features built on the data (features.json)  ==================== */
-Object.assign(T.ro,{story:'Povestea',again:'Nume care se repetă',againP:'Apasă pe un prenume și vezi cine l-a mai purtat.',gens:'Câți strămoși știm',gen:['părinți','bunici','străbunici','a 4-a generație','a 5-a generație','a 6-a generație'],of:'din',
+Object.assign(T.ro,{sides:['Toată familia','Partea lui Aurel','Partea Ancăi'],sideL:'Ce parte a familiei se vede',story:'Povestea',again:'Nume care se repetă',againP:'Apasă pe un prenume și vezi cine l-a mai purtat.',gens:'Câți strămoși știm',gen:['părinți','bunici','străbunici','a 4-a generație','a 5-a generație','a 6-a generație'],of:'din',
  hunt:'Caută în scrisul de mână',huntPh:'un nume, un sat, o meserie',huntN:(n,d)=>n?`${n==1?'Un rând':n+(n%100<20&&n%100>0||n==0?' rânduri':' de rânduri')} ${d==1?'într-un act':'în '+d+' acte'}. Apasă pe unul ca să îl vezi pe pagină.`:'Nu apare în niciun act de pe pagină.',
  loom:'Viețile, una lângă alta',loomP:'Fiecare fir e o viață. Mută linia prin timp și vezi cine trăia și câți ani avea.',play:'Pornește timpul',halt:'Oprește timpul',alive:n=>n==0?'Niciunul dintre ei, din câte știm sigur':n==1?'Unul dintre ei trăia sigur atunci':`${n} dintre ei trăiau sigur atunci`,lg:['naștere știută','naștere calculată din vârstă','act','moarte știută','de aici încolo nu mai știm'],
  pens:'Cine a semnat, act cu act',pensP:'Fiecare semn e un om care a trebuit să semneze. Funcționarii nu sunt numărați.',pen:['a semnat cu numele','a pus o cruce sau un semn','a pus degetul','nu știa carte, nu a semnat'],
@@ -547,7 +563,7 @@ Object.assign(T.ro,{story:'Povestea',again:'Nume care se repetă',againP:'Apasă
  wed:'Șapte nunți, niciuna în post',hours:'La ce oră au venit pe lume',today:'În calendarul de azi:',world:'Cam pe atunci:',next:'Înainte',prev:'Înapoi',pause:'Pauză',go:'Continuă',voice:'Cu voce',mute:'Fără voce',seeDoc:'Vezi actul',
  jobs:'Meserii',jobsT:'Din ce trăiau',jobsP:(n,f)=>`Actele spun ocupația a ${n} de oameni: strămoșii, rudele lor și martorii. ${f} sunt trecuți agricultori. Apasă pe un om ca să vezi cuvântul din act.`,jobsK:'Cu litere groase: strămoșii din arbore. Fiecare om apare o singură dată, la ocupația scrisă cel mai des. Primarii și ofițerii care au întocmit actele nu sunt numărați.',rare:'Mai rare',chg:'Același om, alt cuvânt',chgP:'Patru oameni a căror ocupație se schimbă de la un act la altul.',fromAct:'Scris în act',told:'Povestea familiei: Ion a fost în America, cam prin 1910. A stat la o familie de fermieri și a lucrat cu albinele. Nu avem încă un act despre asta.',villT:'Trei locuri, trei feluri de a scrie',vill:{T:'Tău și Roșia de Secaș',P:'Prelipca',L:'Lipia'},mw:['bărbați','femei'],oth:'cu alte ocupații',villP:'La Tău și Roșia, după 1895, femeile sunt trecute casnice; bărbații, cei mai mulți, agricultori. La Prelipca, și bărbații, și femeile sunt trecuți agricultori. La Lipia, funcționarul scrie mai ales „muncitor”, fără să spună la ce.',noJob:'Ceilalți din arbore: ocupația nu o știm încă.',
  post:['Postul Crăciunului','Postul Mare'],mon:['sept.','oct.','nov.','dec.','ian.','feb.','mar.','apr.','mai']});
-Object.assign(T.en,{story:'The story',again:'Names that come back',againP:'Press a first name to see who else carried it.',gens:'How many ancestors we know',gen:['parents','grandparents','great-grandparents','4th generation','5th generation','6th generation'],of:'of',
+Object.assign(T.en,{sides:['Whole family',"Aurel's side","Anca's side"],sideL:'Which side of the family to show',story:'The story',again:'Names that come back',againP:'Press a first name to see who else carried it.',gens:'How many ancestors we know',gen:['parents','grandparents','great-grandparents','4th generation','5th generation','6th generation'],of:'of',
  hunt:'Search the handwriting',huntPh:'a name, a village, a trade',huntN:(n,d)=>n?`${n} line${n==1?'':'s'} in ${d} record${d==1?'':'s'}. Press one to see it on the page.`:'It does not appear in any record on this page.',
  loom:'Their lives, side by side',loomP:'Each thread is a life. Move the line through time to see who was alive and how old they were.',play:'Start time',halt:'Stop time',alive:n=>n==0?'None of them, as far as we know for sure':n==1?'One of them was certainly alive then':`${n} of them were certainly alive then`,lg:['known birth','birth worked out from an age','record','known death','from here on we do not know'],
  pens:'Who signed, record by record',pensP:'Each mark is a person who had to sign. Officials are not counted.',pen:['signed by name','drew a cross or a mark','used a finger','could not write, did not sign'],
@@ -566,7 +582,7 @@ function jump(d,k){open(d,true);if(k)setTimeout(()=>line(k,'list'),350)}
 let same=null;
 const first1=p=>p.short.includes('/')?'':p.short.split(' ')[0];
 function under(){const n={};D.people.forEach(p=>{const f=first1(p);if(f)n[f]=(n[f]||0)+1});const top=Object.entries(n).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
- let g='';for(let i=1;i<=6;i++){const N=2**i,ps=Array.from({length:N},(_,k)=>D.people.find(p=>p.slot==N+k)),c=ps.filter(Boolean).length;if(!c)break;const o={named:'',likely:'p',family:'f'};g+=`<span>${t('gen')[i-1]}</span><i>${ps.map(p=>`<b class="${p?o[p.status]:'n'}"></b>`).join('')}</i><span>${c} ${t('of')} ${N}</span>`}
+ let g='';for(let i=SD?2:1;i<=6;i++){const N=2**(SD?i-1:i),ps=Array.from({length:N},(_,k)=>D.people.find(p=>p.slot==(SD?SD*N:N)+k)),c=ps.filter(Boolean).length;if(!c)break;const o={named:'',likely:'p',family:'f'};g+=`<span>${t('gen')[i-1]}</span><i>${ps.map(p=>`<b class="${p?o[p.status]:'n'}"></b>`).join('')}</i><span>${c} ${t('of')} ${N}</span>`}
  $('#under').innerHTML=`<div><h3>${t('again')}</h3><p class="why">${t('againP')}</p><div class="again">${top.map(([f,c])=>`<button data-same="${esc(f)}" aria-pressed="${same==f}" style="font-size:${(17+c*3.2).toFixed(1)}px">${esc(f)} <small>${c}</small></button>`).join('')}</div></div><div><h3>${t('gens')}</h3><div class="gens">${g}</div></div>`;twins()}
 function twins(){['#tree','#rose'].forEach(q=>{const r=$(q);r.classList.toggle('same',!!same);r.querySelectorAll('.s').forEach(e=>e.classList.toggle('hit',!!same&&first1(P(e.dataset.p))==same))})}
 
@@ -615,11 +631,11 @@ function work(from){const B=$('#work');if(!B)return;const W=FX().work,who=W.who.
  if(from&&old){B.querySelectorAll('[data-w]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.w==wk));const c=B.querySelector('.card');c.innerHTML=person(wk);if(innerWidth<900){from.closest('.grp').after(c);c.scrollIntoView({block:'nearest'})}else B.querySelector('.side').prepend(c);return}
  const cell=(w,l)=>`<button class="pw${w.p?' anc':''}" data-w="${w.i}" aria-pressed="${wk==w.i}">${ico(w.t,w.p?64:52)}<span>${esc(l?w[L].split(',')[0]:w[L])}${l?`<small>${esc(job(w.t))}</small>`:''}</span></button>`,sort=a=>a.sort((x,y)=>!!y.p-!!x.p||x.i-y.i);
  const grp=k=>`<div class="grp"><h3 style="color:${jc(k)}"><b>${by[k].length}</b> ${esc(job(k,by[k].length))}</h3><div class="rowz">${sort(by[k]).map(w=>cell(w)).join('')}</div></div>`,rare=who.filter(w=>!JC[w.t]);
- const ch=['gligor','glicheria','dumitrusirghe'].map(p=>who.find(w=>w.p==p)).concat(who.find(w=>!w.p&&w.at.length==3&&w.t=='small'));
- const vill=['T','P','L'].map(v=>`<div class="v"><h4>${t('vill')[v]}</h4>${[0,1].map(f=>{const a=who.filter(w=>w.pl==v&&w.f==!!f&&w.at[0].d),c={};a.forEach(w=>c[w.t]=(c[w.t]||0)+1);const e=Object.entries(c).filter(x=>JC[x[0]]).sort((x,y)=>y[1]-x[1]),r=a.length-e.reduce((s,x)=>s+x[1],0);return`<div class="vr"><span>${t('mw')[f]}</span><div class="vb">${e.map(([k,n])=>`<i style="flex:${n};background:${jc(k)}">${n}</i>`).join('')}${r?`<i style="flex:${r};background:${jc('')}">${r}</i>`:''}</div><span class="vt">${e.map(([k,n])=>`<em style="color:${jc(k)}">${n} ${esc(job(k,n,f))}</em>`).join(', ')}${r?`, <em style="color:${jc('')}">${r} ${t('oth')}</em>`:''}</span></div>`}).join('')}</div>`).join('');
- B.innerHTML=`<h2>${t('jobsT')}</h2><p class="lead">${esc(t('jobsP')(W.n,by.farmer.length))}</p><div class="land"><div class="crop">${['farmer','house','labour','small'].map(grp).join('')}<div class="grp odd"><h3>${t('rare')}</h3><div class="rowz">${rare.map(w=>cell(w,1)).join('')}</div></div><p class="cap">${t('jobsK')}</p></div><div class="side"><div class="card" aria-live="polite">${person(wk??who.findIndex(w=>w.p=='gligor'))}</div></div></div>
- <div class="two"><div><h2>${t('chg')}</h2><p>${t('chgP')}</p>${ch.map(w=>`<div class="tr"><h4>${esc(w[L])}</h4><ol>${w.at.map(a=>`<li><button data-j="${a.d}" data-jk="${a.k}">${ico(a.t,48)}<b>${a.y}</b><span>${esc(job(a.t,1,w.f))}</span><q>${esc(a.w)}</q></button></li>`).join('')}</ol></div>`).join('')}</div><div><h2>${t('villT')}</h2><p>${t('villP')}</p>${vill}</div></div>`;
- B.querySelectorAll('[data-w]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.w==(wk??who.findIndex(w=>w.p=='gligor'))))}
+ const ch=['gligor','glicheria','dumitrusirghe'].map(p=>who.find(w=>w.p==p)).concat(who.find(w=>!w.p&&w.at.length==3&&w.t=='small')).filter(Boolean),me=()=>wk??Math.max(0,who.findIndex(w=>w.p=='gligor'||w.p=='preotnita'));
+ const vill=['T','P','L'].filter(v=>who.some(w=>w.pl==v)).map(v=>`<div class="v"><h4>${t('vill')[v]}</h4>${[0,1].map(f=>{const a=who.filter(w=>w.pl==v&&w.f==!!f&&w.at[0].d),c={};a.forEach(w=>c[w.t]=(c[w.t]||0)+1);const e=Object.entries(c).filter(x=>JC[x[0]]).sort((x,y)=>y[1]-x[1]),r=a.length-e.reduce((s,x)=>s+x[1],0);return`<div class="vr"><span>${t('mw')[f]}</span><div class="vb">${e.map(([k,n])=>`<i style="flex:${n};background:${jc(k)}">${n}</i>`).join('')}${r?`<i style="flex:${r};background:${jc('')}">${r}</i>`:''}</div><span class="vt">${e.map(([k,n])=>`<em style="color:${jc(k)}">${n} ${esc(job(k,n,f))}</em>`).join(', ')}${r?`, <em style="color:${jc('')}">${r} ${t('oth')}</em>`:''}</span></div>`}).join('')}</div>`).join('');
+ B.innerHTML=`<h2>${t('jobsT')}</h2><p class="lead">${esc(t('jobsP')(W.n,by.farmer.length))}</p><div class="land"><div class="crop">${['farmer','house','labour','small'].filter(k=>by[k]).map(grp).join('')}<div class="grp odd"><h3>${t('rare')}</h3><div class="rowz">${rare.map(w=>cell(w,1)).join('')}</div></div><p class="cap">${t('jobsK')}</p></div><div class="side"><div class="card" aria-live="polite">${person(me())}</div></div></div>
+ <div class="two"><div><h2>${t('chg')}</h2><p>${t('chgP')}</p>${ch.map(w=>`<div class="tr"><h4>${esc(w[L])}</h4><ol style="grid-template-columns:repeat(${Math.max(4,w.at.length)},minmax(0,1fr))">${w.at.map(a=>`<li><button data-j="${a.d}" data-jk="${a.k}">${ico(a.t,48)}<b>${a.y}</b><span>${esc(job(a.t,1,w.f))}</span><q>${esc(a.w)}</q></button></li>`).join('')}</ol></div>`).join('')}</div><div><h2>${t('villT')}</h2><p>${t('villP')}</p>${vill}</div></div>`;
+ B.querySelectorAll('[data-w]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.w==me()))}
 
 /* ---- life threads ---- */
 const FC={Voic:'#9a6a14',Muntean:'#5a823c',Stoicescu:'#6d48ac',Sîrghe:'#1c6c8c'};let Y=1910,tick=null,LW=0,rows=[];
@@ -638,7 +654,7 @@ function time(on){clearInterval(tick);tick=null;if(on){if(Y>=2010)weave(1824);ti
 /* ---- who signed ---- */
 const MK={pen:(x,y)=>`<path d="M${x-12} ${y+6}c4-15 8-15 8-5s3 9 6 0 4-8 6 0 3 5 6 0" fill="none" stroke="#2b3f7a" stroke-width="2.7" stroke-linecap="round"/>`,cross:(x,y)=>`<path d="M${x-7} ${y-7}l14 14M${x+7} ${y-7}l-14 14" stroke="#b52d50" stroke-width="3.2" stroke-linecap="round"/>`,finger:(x,y)=>`<g fill="none" stroke="#8a6a3a" stroke-width="1.7"><ellipse cx="${x}" cy="${y}" rx="8" ry="10.5"/><ellipse cx="${x}" cy="${y+1}" rx="5" ry="7"/><ellipse cx="${x}" cy="${y+2}" rx="2" ry="3.4"/></g>`,none:(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#7d8b66" stroke-width="2" stroke-dasharray="3 3"/>`};
 function pens(){const S=FX().signers.filter(s=>docBy(s.doc)),w=74,max=Math.max(...S.map(s=>s.who.length)),H=max*28+66,ord={pen:0,cross:1,finger:2,none:3};
- $('#pens').innerHTML=`<h3>${t('pens')}</h3><p>${esc(tx(FX().pensText))}</p><p class="why">${t('pensP')}</p><div class="box"><svg width="${S.length*w}" height="${H}">${S.map((s,i)=>{const x=i*w+w/2,d=docBy(s.doc);return`<g class="col" data-j="${s.doc}" role="button" tabindex="0" aria-label="${esc(d.title[L])}"><title>${esc(d.title[L])}, ${d.date.slice(0,4)}&#10;${s.who.map(p=>esc(L=='en'?p.en:p.n)+': '+t('pen')[ord[p.h]]).join('&#10;')}</title><rect class="bg" x="${i*w+3}" y="0" width="${w-6}" height="${H}" fill="transparent"/>${s.who.slice().sort((a,b)=>ord[a.h]-ord[b.h]).map((p,j)=>MK[p.h](x,H-54-j*28)).join('')}<path d="M${i*w+8} ${H-34}H${(i+1)*w-8}" stroke="#7d8b66" stroke-width="2"/><text x="${x}" y="${H-12}" text-anchor="middle">${d.date.slice(0,4)}</text></g>`}).join('')}</svg></div><p class="legend" style="display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:12px;max-width:none">${['pen','cross','finger','none'].map((k,i)=>`<span style="white-space:nowrap"><svg width="30" height="26" style="vertical-align:middle;margin-right:6px;display:inline-block">${MK[k](14,13)}</svg>${t('pen')[i]}</span>`).join('')}</p>`}
+ $('#pens').innerHTML=`<h3>${t('pens')}</h3><p>${esc(tx(FX().pensText))}</p><p class="why">${t('pensP')}</p><div class="box"><svg width="${S.length*w}" height="${H}">${S.map((s,i)=>{const x=i*w+w/2,d=docBy(s.doc);return`<g class="col" data-j="${s.doc}" role="button" tabindex="0" aria-label="${esc(d.title[L])}"><title>${esc(d.title[L])}, ${d.date.slice(0,4)}&#10;${s.who.map(p=>esc(L=='en'?p.en:p.n)+': '+t('pen')[ord[p.h]]).join('&#10;')}</title><rect class="bg" x="${i*w+3}" y="0" width="${w-6}" height="${H}" fill="transparent"/>${s.who.slice().sort((a,b)=>ord[a.h]-ord[b.h]).map((p,j)=>MK[p.h](x,H-54-j*28)).join('')}<path d="M${i*w+8} ${H-34}H${(i+1)*w-8}" stroke="#7d8b66" stroke-width="2"/><text x="${x}" y="${H-12}" text-anchor="middle">${d.date.slice(0,4)}</text></g>`}).join('')}</svg></div><p class="legend" style="display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:12px;max-width:none">${['pen','cross','finger','none'].map((k,i)=>S.some(s=>s.who.some(p=>p.h==k))?`<span style="white-space:nowrap"><svg width="30" height="26" style="vertical-align:middle;margin-right:6px;display:inline-block">${MK[k](14,13)}</svg>${t('pen')[i]}</span>`:'').join('')}</p>`}
 
 /* ---- wall of names ---- */
 function wall(){const g={};FX().words.forEach(w=>docBy(w.doc)&&(g[w.fam]??=[]).push(w));$('#wall').innerHTML=Object.entries(g).map(([f,ws])=>`<div class="grp"><div><h3>${f}</h3><p>${esc(tx(FX().wallText[f]))}</p></div><div class="bits">${ws.map(w=>{const p=docBy(w.doc).pages[w.page],r=(w.box[2]-w.box[0])*p.ar/(w.box[3]-w.box[1]);return`<button class="${w.hand}" data-j="${w.doc}" data-jk="${w.line}" style="width:${Math.round(Math.min(74*r,520))}px">${strip(w.doc,w.page,w.box,w.text)}<span class="l">${esc(w.text)}, ${docBy(w.doc).date.slice(0,4)}, ${t(w.hand)}</span></button>`}).join('')}</div></div>`).join('')}
@@ -673,7 +689,7 @@ function scene(i){clearTimeout(stT);speechSynthesis?.cancel();const S=FX().scene
 function hold(){held=!held;SH().classList.toggle('held',held);SH().querySelector('[data-sh=hold]').textContent=t(held?'go':'pause');clearTimeout(stT);if(held)speechSynthesis?.cancel();else scene(sc)}
 
 /* ---- put it on the page ---- */
-function extras(){if(!FX())return;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#goStory').textContent=t('story');badge();$('#huntI').placeholder=t('huntPh');$('#tries').innerHTML=FX().tries.map(x=>`<button data-try="${esc(x.t)}">${esc(x.t)}</button>`).join('');
+function extras(){if(!FX())return;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#goStory').textContent=t('story');badge();$('#huntI').placeholder=t('huntPh');$('#tries').innerHTML=FX().tries.filter(x=>{const r=new RegExp(x.re);return D.docs.some(d=>d.pages.some(p=>p.lines.some(l=>r.test(flat((l.p||'')+' '+l.w+' '+l[L])))))}).map(x=>`<button data-try="${esc(x.t)}">${esc(x.t)}</button>`).join('');
  under();work();loom();time(false);pens();wall();when();if(q0)hunt(q0)}
 document.addEventListener('click',e=>{const q=s=>e.target.closest?.(s);let x;
  if(q('#goStory'))return openShow('story');if(q('#goWork')){jobsOn=!jobsOn;store.set('album-w',jobsOn?'1':'');if(jobsOn&&view!='tree')setView('tree');first=false;tree();sheet();badge();return}
@@ -693,13 +709,14 @@ document.addEventListener('keydown',e=>{if(mdl){if(e.key=='Escape'){closeShow()}
 document.addEventListener('fullscreenchange',()=>{if(mdl&&!document.fullscreenElement&&openShow.fs)closeShow();openShow.fs=mdl&&document.fullscreenElement==SH();if(mdl=='story'&&openShow.fs)setTimeout(()=>scene(sc),250)});
 let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(()=>{if(D&&!mdl)loom()},200)});
 
-window.ALBUM=d=>{if(D&&D.v==d.v)return;const init=!D,old=D;D=d;
- if(init){let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(d.docs.find(x=>'#'+x.id==location.hash)||d.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
- else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(d.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=d.docs[0].id;doc()}}};
+window.ALBUM=d=>{if(ALL&&ALL.v==d.v)return;const init=!ALL,old=ALL;ALL=d;D=cut(d);
+ if(init){let seen=null;try{seen=JSON.parse(store.get('album-seen'))}catch(e){}if(seen)d.docs.forEach(x=>seen.includes(x.id)||fresh.add(x.id));cur=(D.docs.find(x=>'#'+x.id==location.hash)||D.docs[0]).id;if(innerWidth<901)$('#asList').open=true;all();doc();if(!seen)store.set('album-seen',JSON.stringify(d.docs.map(x=>x.id)));setTimeout(()=>first=false,2600)}
+ else{first=false;sprout.clear();d.people.forEach(x=>old.people.some(y=>y.id==x.id)||sprout.add(x.id));d.docs.forEach(x=>old.docs.some(y=>y.id==x.id)||fresh.add(x.id));all();const a=JSON.stringify(old.docs.find(x=>x.id==cur)),b=JSON.stringify(d.docs.find(x=>x.id==cur));if(a!=b){if(!b)cur=D.docs[0].id;doc()}}};
 function pull(){const s=document.createElement('script');s.src='data.js?t='+Date.now();s.onload=s.onerror=()=>s.remove();document.head.append(s)}
 pull();
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
  if(x=q('#lang button')){hush();L=x.dataset.l;store.set('album-l',L);first=false;all();doc();return}
+ if(x=q('[data-side]'))return setSide(+x.dataset.side);
  if(x=q('[data-v]'))return setView(x.dataset.v);
  if(q('#full')){document.fullscreenElement?document.exitFullscreen():$('#top').requestFullscreen?.();return}
  if(q('[data-back]'))return pick(null);
